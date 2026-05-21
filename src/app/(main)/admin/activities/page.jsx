@@ -1,7 +1,7 @@
-import { Suspense } from "react";
-import { getActivityWorkshops } from "@/actions/workshop.action";
-import { getCurrentUser } from "@/lib/auth";
-import { redirect } from "next/navigation";
+import {Suspense} from "react";
+import {getActivityWorkshops} from "@/actions/workshop.action";
+import {getCurrentUser} from "@/lib/auth";
+import {redirect} from "next/navigation";
 import {
   Table,
   TableBody,
@@ -12,17 +12,17 @@ import {
 import AdminActivitiesSkeleton from "./_components/AdminActivitiesSkeleton";
 import ActivityTableRow from "./_components/ActivityTableRow";
 import ActivityEmptyState from "./_components/ActivityEmptyState";
-import { Images } from "lucide-react";
+import {Images} from "lucide-react";
 
 async function AdminActivitiesFetcher() {
-  const { data: activities = [] } = await getActivityWorkshops();
+  const {data: activities = []} = await getActivityWorkshops();
 
   const totalImages = activities.reduce(
     (sum, a) => sum + (a.gallery_images?.length || 0),
-    0
+    0,
   );
   const activitiesWithImages = activities.filter(
-    (a) => (a.gallery_images?.length || 0) > 0
+    (a) => (a.gallery_images?.length || 0) > 0,
   ).length;
 
   return (
@@ -84,7 +84,7 @@ async function AdminActivitiesFetcher() {
   );
 }
 
-function StatCard({ label, value, description, accent, className = "" }) {
+function StatCard({label, value, description, accent, className = ""}) {
   return (
     <div
       className={`flex flex-col gap-1 rounded-xl border p-4 ${
@@ -101,7 +101,7 @@ function StatCard({ label, value, description, accent, className = "" }) {
 }
 
 export default async function AdminActivitiesPage() {
-  const { user } = await getCurrentUser();
+  const {user} = await getCurrentUser();
   if (user?.role !== "admin") redirect("/");
 
   return (

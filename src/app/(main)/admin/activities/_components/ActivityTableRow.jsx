@@ -1,11 +1,11 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { TableCell, TableRow } from "@/components/ui/table";
-import { format } from "date-fns";
-import { CalendarDays, Edit2, Eye, ImageIcon } from "lucide-react";
+import {Badge} from "@/components/ui/badge";
+import {Button} from "@/components/ui/button";
+import {TableCell, TableRow} from "@/components/ui/table";
+import {format} from "date-fns";
+import {CalendarDays, Edit2, Eye, ImageIcon} from "lucide-react";
 import Link from "next/link";
 
-export default function ActivityTableRow({ activity }) {
+export default function ActivityTableRow({activity}) {
   const imageCount = activity.gallery_images?.length || 0;
   const hasImages = imageCount > 0;
 
