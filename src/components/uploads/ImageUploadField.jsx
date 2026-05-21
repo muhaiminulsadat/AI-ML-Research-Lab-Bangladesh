@@ -67,7 +67,7 @@ export default function ImageUploadField({
     setProgress(0);
 
     try {
-      const authResponse = await fetch("/api/upload-auth");
+      const authResponse = await fetch("/api/imagekit-auth");
 
       let authData;
       if (

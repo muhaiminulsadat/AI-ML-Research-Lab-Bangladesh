@@ -21,7 +21,7 @@ import {Loader2, Save, ArrowLeft, Trash2, Plus} from "lucide-react";
 import Link from "next/link";
 import {toast} from "sonner";
 import {format} from "date-fns";
-import ImageUploadField from "@/components/uploads/ImageUploadField";
+import MultiImageUploadField from "@/components/uploads/MultiImageUploadField";
 
 const activitySchema = z.object({
   title: z.string().min(3, "Title must be at least 3 characters."),
@@ -37,13 +37,7 @@ const activitySchema = z.object({
   status: z.enum(["upcoming", "ongoing", "past"]).default("past"),
   start_date: z.string().optional(),
   end_date: z.string().optional(),
-  gallery_images: z
-    .array(
-      z.object({
-        url: z.string().url(),
-      }),
-    )
-    .default([]),
+  gallery_images: z.array(z.string().url()).default([]),
 });
 
 export default function ActivityForm({initialData = null, isEdit = false}) {
@@ -66,9 +60,7 @@ export default function ActivityForm({initialData = null, isEdit = false}) {
       end_date: initialData?.end_date
         ? format(new Date(initialData.end_date), "yyyy-MM-dd")
         : "",
-      gallery_images: initialData?.gallery_images?.map((url) => ({url})) || [
-        {url: ""},
-      ],
+      gallery_images: initialData?.gallery_images || [],
     },
   });
 
@@ -81,18 +73,12 @@ export default function ActivityForm({initialData = null, isEdit = false}) {
     formState: {errors},
   } = form;
 
-  const {fields, append, remove} = useFieldArray({
-    control,
-    name: "gallery_images",
-  });
-
   const onSubmit = async (data) => {
     setLoading(true);
 
-    // Map `url` objects back to array of strings
     const payload = {
       ...data,
-      gallery_images: data.gallery_images.map((img) => img.url).filter(Boolean),
+      gallery_images: data.gallery_images.filter(Boolean),
       registration_open: false, // Default for activities
       accepts_speakers: false, // Default for activities
     };
@@ -172,60 +158,22 @@ export default function ActivityForm({initialData = null, isEdit = false}) {
         </div>
 
         <div className="space-y-4">
-          <div className="flex items-center justify-between border-b border-white/5 pb-2">
-            <h3 className="font-semibold text-lg">Gallery Images</h3>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => append({url: ""})}
-            >
-              <Plus className="w-4 h-4 mr-2" /> Add Image
-            </Button>
-          </div>
-
-          <div className="space-y-6">
-            {fields.map((field, index) => (
-              <div
-                key={field.id}
-                className="relative border border-white/10 rounded-xl p-4 bg-muted/10"
-              >
-                <Button
-                  type="button"
-                  variant="destructive"
-                  size="icon"
-                  className="absolute -top-3 -right-3 h-8 w-8 rounded-full"
-                  onClick={() => remove(index)}
-                >
-                  <Trash2 className="w-4 h-4" />
-                </Button>
-                <div className="space-y-2">
-                  <Input
-                    type="hidden"
-                    {...register(`gallery_images.${index}.url`)}
-                  />
-                  <ImageUploadField
-                    label={`Image ${index + 1}`}
-                    folder="/activities/gallery"
-                    initialPreviewUrl={watch(`gallery_images.${index}.url`)}
-                    onUploaded={(res) =>
-                      setValue(`gallery_images.${index}.url`, res.url)
-                    }
-                  />
-                  {errors.gallery_images?.[index]?.url && (
-                    <p className="text-red-500 text-xs">
-                      {errors.gallery_images[index].url.message}
-                    </p>
-                  )}
-                </div>
-              </div>
-            ))}
-            {fields.length === 0 && (
-              <p className="text-muted-foreground text-sm text-center py-4">
-                No gallery images added yet.
-              </p>
-            )}
-          </div>
+          <MultiImageUploadField
+            label="Gallery Images"
+            description="Select multiple images and upload them all at once to ImageKit."
+            buttonText="Choose Images"
+            folder="ML-AI-Research-Lab/workshops/activities/gallery"
+            value={watch("gallery_images")}
+            onChange={(urls) =>
+              setValue("gallery_images", urls, {shouldValidate: true})
+            }
+            disabled={loading}
+          />
+          {errors.gallery_images && (
+            <p className="text-red-500 text-xs">
+              {errors.gallery_images.message}
+            </p>
+          )}
         </div>
 
         <div className="flex justify-end pt-4 border-t border-white/5">
