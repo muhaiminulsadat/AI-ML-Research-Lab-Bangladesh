@@ -68,11 +68,23 @@ export default function ImageUploadField({
 
     try {
       const authResponse = await fetch("/api/upload-auth");
-      const authData = await authResponse.json();
+
+      let authData;
+      if (
+        authResponse.headers.get("content-type")?.includes("application/json")
+      ) {
+        authData = await authResponse.json();
+      } else {
+        const text = await authResponse.text();
+        console.error("Auth Response was not JSON:", text.substring(0, 100));
+        throw new Error("Invalid response from auth endpoint");
+      }
 
       if (!authResponse.ok) {
         throw new Error(authData.message || "Failed to authenticate");
       }
+
+      console.log("Starting upload to ImageKit with", authData);
 
       const response = await upload({
         file,
@@ -83,15 +95,18 @@ export default function ImageUploadField({
         expire: authData.expire,
         folder,
         publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY || "",
+        urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT || "",
         onProgress: (event) => {
           const percent = Math.round((event.loaded / event.total) * 100);
           setProgress(percent);
         },
       });
 
-      const uploadedUrl = response?.url ? `${response.url}?t=${Date.now()}` : "";
+      const uploadedUrl = response?.url
+        ? `${response.url}?t=${Date.now()}`
+        : "";
       if (response?.url) response.url = uploadedUrl;
-      
+
       setFile(null);
       setPreviewUrl(uploadedUrl);
       setProgress(0);

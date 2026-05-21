@@ -31,6 +31,11 @@ const workshopSchema = z.object({
   registration_deadline: z.coerce.date().optional(),
   speaker_deadline: z.coerce.date().optional(),
   max_speakers: z.number().int().positive().optional().or(z.nan()),
+  gallery_images: z
+    .array(z.string().url("Invalid image URL"))
+    .optional()
+    .default([]),
+  gallery_description: z.string().optional().or(z.literal("")),
 });
 
 // Helper for generating sluggified titles
@@ -42,6 +47,27 @@ const generateSlug = (title) => {
 };
 
 // --- WORKSHOP ACTIONS ---
+
+export async function getActivityWorkshops() {
+  "use cache: remote";
+  cacheTag("workshops", "activities");
+  try {
+    await connectDB();
+    const activities = await Workshop.find({
+      status: "past",
+    })
+      .sort({start_date: -1, createdAt: -1})
+      .lean();
+
+    return {
+      success: true,
+      data: convertToObject(activities),
+    };
+  } catch (error) {
+    console.error("Error fetching activities:", error);
+    return {success: false, message: "Failed to fetch activities."};
+  }
+}
 
 export async function getWorkshops(status) {
   "use cache: remote";
@@ -127,6 +153,7 @@ export async function createWorkshop(data) {
     });
 
     revalidateTag("workshops");
+    revalidateTag("activities");
 
     return {
       success: true,
@@ -165,6 +192,7 @@ export async function updateWorkshop(id, data) {
     }
 
     revalidateTag("workshops");
+    revalidateTag("activities");
     revalidateTag(`workshops-${updated.slug}`);
 
     return {
@@ -197,6 +225,7 @@ export async function deleteWorkshop(id) {
     if (workshop) {
       await WorkshopRegistration.deleteMany({workshop_id: id});
       revalidateTag("workshops");
+      revalidateTag("activities");
       revalidateTag(`workshops-${workshop.slug}`);
     }
 

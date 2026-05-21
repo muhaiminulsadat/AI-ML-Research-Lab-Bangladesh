@@ -23,6 +23,10 @@
 /build
 /.vscode
 
+spec
+
+/spec
+/plan
 # misc
 .DS_Store
 *.pem

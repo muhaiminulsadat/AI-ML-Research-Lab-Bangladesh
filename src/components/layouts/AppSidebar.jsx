@@ -17,6 +17,7 @@ import {
   FileText,
   ClipboardList,
   Calendar,
+  Images,
 } from "lucide-react";
 import {cn} from "@/lib/utils";
 import {Button} from "@/components/ui/button";
@@ -42,6 +43,7 @@ const getLinks = (role) => {
       {href: "/admin/members", label: "Manage Members", icon: Users},
       {href: "/admin/courses", label: "Manage Courses", icon: GraduationCap},
       {href: "/admin/workshops", label: "Manage Workshops", icon: Calendar},
+      {href: "/admin/activities", label: "Manage Activities", icon: Images},
       {
         href: "/admin/publications",
         label: "Manage Publications",

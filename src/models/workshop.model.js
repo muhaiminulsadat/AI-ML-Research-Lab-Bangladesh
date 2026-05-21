@@ -61,6 +61,14 @@ const workshopSchema = new mongoose.Schema(
     max_speakers: {
       type: Number,
     },
+    gallery_images: [
+      {
+        type: String, 
+      },
+    ],
+    gallery_description: {
+      type: String, 
+    },
     created_by: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

@@ -45,6 +45,7 @@ const publicLinks = [
   {href: "/research", label: "Research"},
   {href: "/workshops", label: "Workshops"},
   {href: "/courses", label: "Courses"},
+  {href: "/activity", label: "Activity"},
   {
     href: "mailto:contact@mlai-research-bd.org",
     label: "Contact us",
