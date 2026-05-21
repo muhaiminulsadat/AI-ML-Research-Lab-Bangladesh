@@ -51,13 +51,13 @@ async function AdminActivitiesFetcher() {
         <Table>
           <TableHeader>
             <TableRow className="border-border/40 bg-muted/20 hover:bg-muted/20">
-              <TableHead className="pl-6 h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground w-[420px]">
+              <TableHead className="pl-6 h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground w-full sm:w-[420px]">
                 Activity
               </TableHead>
-              <TableHead className="h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <TableHead className="h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground hidden md:table-cell">
                 Date
               </TableHead>
-              <TableHead className="h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <TableHead className="h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground hidden sm:table-cell">
                 Gallery
               </TableHead>
               <TableHead className="h-11 text-xs font-semibold uppercase tracking-wider text-muted-foreground text-right pr-6">
