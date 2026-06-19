@@ -46,7 +46,19 @@ const ADVISORS = [
     contactIcon: Mail,
     link: "https://www.linkedin.com/in/juty-singha-1748571b4/",
     image:
-      "https://media.licdn.com/dms/image/v2/D5603AQH099eRaD8QSQ/profile-displayphoto-scale_400_400/B56ZyqY3JaIYAg-/0/1772385176423?e=1779926400&v=beta&t=-2_dva6JViWqL2b7jLUdkIECKp43zIJ6YR204xWXMPw",
+      "https://media.licdn.com/dms/image/v2/D5603AQH099eRaD8QSQ/profile-displayphoto-scale_400_400/B56ZyqY3JaIYAg-/0/1772385176423?e=1783555200&v=beta&t=6W7Pag0otoRXCSrkUJERlSwurMyjmEwCIlg12DSyImU",
+  },
+  {
+    id: "05",
+    name: "Akramul Haque",
+    designation: "Assistant Professor",
+    institution: "Dhaka University of Engineering & Technology, Gazipur",
+    department: "Institute of Water and Environment",
+    contact: "akramul@duet.ac.bd",
+    contactIcon: Mail,
+    link: "#",
+    image:
+      "https://ik.imagekit.io/muhaiminulsadat/ML-AI-Research-Lab/Vivid/image.png",
   },
 ];
 

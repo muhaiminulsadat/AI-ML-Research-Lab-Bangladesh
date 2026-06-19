@@ -154,6 +154,7 @@ export async function createWorkshop(data) {
 
     revalidateTag("workshops");
     revalidateTag("activities");
+    revalidateTag("latest-workshop");
 
     return {
       success: true,
@@ -194,6 +195,7 @@ export async function updateWorkshop(id, data) {
     revalidateTag("workshops");
     revalidateTag("activities");
     revalidateTag(`workshops-${updated.slug}`);
+    revalidateTag("latest-workshop");
 
     return {
       success: true,
@@ -227,6 +229,7 @@ export async function deleteWorkshop(id) {
       revalidateTag("workshops");
       revalidateTag("activities");
       revalidateTag(`workshops-${workshop.slug}`);
+      revalidateTag("latest-workshop");
     }
 
     return {success: true, message: "Workshop deleted successfully."};

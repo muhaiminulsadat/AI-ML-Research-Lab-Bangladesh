@@ -50,7 +50,10 @@ export const metadata = {
 
 export default async function RootLayout({children}) {
   const latestWorkshop = await getLatestWorkshop();
-  const workshopSlug = latestWorkshop.success ? latestWorkshop.data.slug : null;
+  const workshopSlug =
+    latestWorkshop.success && latestWorkshop.data.registration_open
+      ? latestWorkshop.data.slug
+      : null;
 
   return (
     <html
