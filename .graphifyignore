@@ -1,0 +1,12 @@
+package.json
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+tsconfig.json
+node_modules/
+dist/
+build/
+.agents/
+.next/
+assets/
+public/

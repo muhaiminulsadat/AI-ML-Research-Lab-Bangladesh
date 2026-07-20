@@ -185,6 +185,14 @@ export const research = [
     url: "https://drive.google.com/thumbnail?id=1heoWICIaQiyt3ewc4Qv_mCUqV9thNEyy&sz=w800",
     // url: "/api/proxy-image?id=",
   },
+  {
+    designation: "Research Assistant",
+    name: "Md. Mostafizur Rahman",
+    institution: "Chittagong University of Engineering and Technology (CUET)",
+    department: "",
+    email: "rahmanemon261@gmail.com",
+    url: null,
+  },
 ];
 
 export const ict = [

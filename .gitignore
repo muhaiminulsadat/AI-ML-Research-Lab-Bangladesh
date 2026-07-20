@@ -49,7 +49,7 @@ AGENTS.md
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+graphify-out/
 
 #files
 emni
-.agents
