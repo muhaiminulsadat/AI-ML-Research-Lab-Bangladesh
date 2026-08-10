@@ -18,6 +18,7 @@ import {
   Calendar,
   FileText,
   Images,
+  FileQuestion,
 } from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
@@ -74,6 +75,7 @@ const getAppLinks = (role) => {
       {href: "/admin/members", label: "Manage Members", icon: Users},
       {href: "/admin/courses", label: "Manage Courses", icon: GraduationCap},
       {href: "/admin/workshops", label: "Manage Workshops", icon: Calendar},
+      {href: "/admin/quizzes", label: "Manage Quizzes", icon: FileQuestion},
       {href: "/admin/activities", label: "Manage Activities", icon: Images},
       {
         href: "/admin/publications",

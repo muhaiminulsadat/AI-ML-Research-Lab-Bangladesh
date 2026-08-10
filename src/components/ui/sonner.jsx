@@ -1,50 +1,37 @@
-"use client"
+'use client';
 
-import { useTheme } from "next-themes"
-import { Toaster as Sonner } from "sonner";
-import { CheckCircleIcon, InfoIcon, WarningIcon, XCircleIcon, SpinnerIcon } from "@phosphor-icons/react"
+import { Toaster as HotToaster, toast } from 'react-hot-toast';
 
-const Toaster = ({
-  ...props
-}) => {
-  const { theme = "system" } = useTheme()
-
+const Toaster = ({ ...props }) => {
   return (
-    <Sonner
-      theme={theme}
-      className="toaster group"
-      icons={{
-        success: (
-          <CheckCircleIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <WarningIcon className="size-4" />
-        ),
-        error: (
-          <XCircleIcon className="size-4" />
-        ),
-        loading: (
-          <SpinnerIcon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)"
-        }
-      }
+    <HotToaster
+      position="top-center"
       toastOptions={{
-        classNames: {
-          toast: "cn-toast",
+        duration: 3000,
+        style: {
+          background: 'var(--popover)',
+          color: 'var(--popover-foreground)',
+          border: '1px solid var(--border)',
+          borderRadius: 'var(--radius)',
+          fontSize: '0.875rem',
+          boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)',
+        },
+        success: {
+          iconTheme: {
+            primary: 'var(--success)',
+            secondary: 'var(--popover)',
+          },
+        },
+        error: {
+          iconTheme: {
+            primary: 'var(--destructive)',
+            secondary: 'var(--popover)',
+          },
         },
       }}
-      {...props} />
+      {...props}
+    />
   );
-}
+};
 
-export { Toaster }
+export { Toaster, toast };
