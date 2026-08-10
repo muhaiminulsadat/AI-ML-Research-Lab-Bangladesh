@@ -3,6 +3,7 @@
 import { cache } from 'react';
 import connectDB from '@/lib/db';
 import { QuestionBank } from '@/models/quiz/QuestionBank';
+import { WorkshopQuiz } from '@/models/quiz/WorkshopQuiz';
 import { requireAdmin } from '@/lib/utility';
 
 export interface CreateQuestionInput {
@@ -90,6 +91,15 @@ export async function updateQuestionAction(id: string, input: Partial<CreateQues
 
     if (!updated) {
       return { success: false, error: 'Question not found' };
+    }
+
+    if (input.defaultMarks !== undefined) {
+      const affectedQuizzes = await WorkshopQuiz.find({ questionIds: id });
+      for (const quiz of affectedQuizzes) {
+        const qDocs = await QuestionBank.find({ _id: { $in: quiz.questionIds } }).lean();
+        const newTotal = qDocs.reduce((sum: any, q: any) => sum + (q.defaultMarks || 0), 0);
+        await WorkshopQuiz.findByIdAndUpdate(quiz._id, { totalMarks: newTotal });
+      }
     }
 
     const plain = JSON.parse(JSON.stringify(updated));

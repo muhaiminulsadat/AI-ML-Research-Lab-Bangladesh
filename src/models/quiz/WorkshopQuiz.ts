@@ -11,6 +11,7 @@ export interface IQuizSettings {
   requireInstitution: boolean;
   showLeaderboard: boolean;
   releaseAnswersOnClose: boolean;
+  enableNegativeMarking: boolean;
   multiSelectScoring: MultiSelectScoring;
   feedbackMode: FeedbackMode;
 }
@@ -38,6 +39,7 @@ const QuizSettingsSchema = new Schema<IQuizSettings>(
     requireInstitution: { type: Boolean, default: false },
     showLeaderboard: { type: Boolean, default: true },
     releaseAnswersOnClose: { type: Boolean, default: true },
+    enableNegativeMarking: { type: Boolean, default: true },
     multiSelectScoring: {
       type: String,
       enum: ['ALL_OR_NOTHING', 'PARTIAL_CREDIT'],

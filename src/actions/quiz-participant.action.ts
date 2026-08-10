@@ -279,6 +279,7 @@ export async function submitQuizAction(attemptId?: string) {
     const answerMap = new Map(answers.map((a: any) => [a.questionId.toString(), a]));
 
     let totalScore = 0;
+    let totalNegativeDeductions = 0;
 
     for (const q of questions) {
       const qId = q._id.toString();
@@ -289,12 +290,15 @@ export async function submitQuizAction(attemptId?: string) {
 
       const correctOptionIds = q.options.filter((o: any) => o.isCorrect).map((o: any) => o.id);
 
+      const isNegativeEnabled = quiz.settings?.enableNegativeMarking !== false;
+
       if (q.type === 'SINGLE_CHOICE' || q.type === 'TRUE_FALSE') {
         const isCorrect = selectedIds.length === 1 && correctOptionIds.includes(selectedIds[0]);
         if (isCorrect) {
           totalScore += q.defaultMarks || 2.0;
-        } else if (q.negativePenalty > 0) {
+        } else if (isNegativeEnabled && q.negativePenalty && q.negativePenalty > 0) {
           totalScore -= q.negativePenalty;
+          totalNegativeDeductions += q.negativePenalty;
         }
       } else if (q.type === 'MULTIPLE_CHOICE') {
         const isExactMatch =
@@ -304,8 +308,9 @@ export async function submitQuizAction(attemptId?: string) {
         if (quiz.settings?.multiSelectScoring === 'ALL_OR_NOTHING') {
           if (isExactMatch) {
             totalScore += q.defaultMarks || 2.0;
-          } else if (q.negativePenalty > 0) {
+          } else if (isNegativeEnabled && q.negativePenalty && q.negativePenalty > 0) {
             totalScore -= q.negativePenalty;
+            totalNegativeDeductions += q.negativePenalty;
           }
         } else {
           // PARTIAL_CREDIT
@@ -314,7 +319,11 @@ export async function submitQuizAction(attemptId?: string) {
 
           if (correctOptionIds.length > 0) {
             const markPerCorrect = (q.defaultMarks || 2.0) / correctOptionIds.length;
-            const partialMark = Math.max(0, correctSelected * markPerCorrect - wrongSelected * (q.negativePenalty || 0.5));
+            const penaltyPerWrong = isNegativeEnabled && q.negativePenalty && q.negativePenalty > 0 ? q.negativePenalty : 0;
+            if (wrongSelected > 0 && penaltyPerWrong > 0) {
+              totalNegativeDeductions += wrongSelected * penaltyPerWrong;
+            }
+            const partialMark = Math.max(0, correctSelected * markPerCorrect - wrongSelected * penaltyPerWrong);
             totalScore += partialMark;
           }
         }
@@ -322,11 +331,13 @@ export async function submitQuizAction(attemptId?: string) {
     }
 
     const finalScore = Math.max(0, Number(totalScore.toFixed(2)));
+    const finalNegativeDeductions = Number(totalNegativeDeductions.toFixed(2));
     const now = new Date();
 
     attempt.status = 'SUBMITTED';
     attempt.submittedAt = now;
     attempt.score = finalScore;
+    attempt.negativeDeductions = finalNegativeDeductions;
     await attempt.save();
 
     return {
@@ -339,20 +350,31 @@ export async function submitQuizAction(attemptId?: string) {
   }
 }
 
-export async function getAttemptResultAction(attemptId?: string) {
+export async function getAttemptResultAction(attemptId?: string, quizCode?: string) {
   try {
     await connectDB();
 
     let targetAttemptId = attemptId;
+    const cookieStore = await cookies();
     if (!targetAttemptId) {
-      const cookieStore = await cookies();
       targetAttemptId = cookieStore.get('quiz_attempt_id')?.value;
     }
 
-    if (!targetAttemptId) return { success: false, error: 'Attempt ID missing' };
+    let attempt: any = null;
+    if (targetAttemptId) {
+      attempt = await QuizAttempt.findById(targetAttemptId).lean();
+    }
 
-    const attempt = await QuizAttempt.findById(targetAttemptId).lean();
-    if (!attempt) return { success: false, error: 'Attempt not found' };
+    if (!attempt && quizCode) {
+      const quizDoc = await WorkshopQuiz.findOne({ code: quizCode.trim().toUpperCase() }).lean();
+      if (quizDoc) {
+        attempt = await QuizAttempt.findOne({ quizId: quizDoc._id, status: 'SUBMITTED' })
+          .sort({ submittedAt: -1 })
+          .lean();
+      }
+    }
+
+    if (!attempt) return { success: false, error: 'Quiz attempt not found' };
 
     const quiz = await WorkshopQuiz.findById(attempt.quizId).populate('questionIds').lean();
     if (!quiz) return { success: false, error: 'Quiz not found' };
@@ -365,9 +387,79 @@ export async function getAttemptResultAction(attemptId?: string) {
 
     const rank = higherScoresCount + 1;
 
+    // Detailed per-question score breakdown calculation
+    const questions = await QuestionBank.find({ _id: { $in: attempt.questionOrder } }).lean();
+    const answers = await AttemptAnswer.find({ attemptId: attempt._id.toString() }).lean();
+    const answerMap = new Map(answers.map((a: any) => [a.questionId.toString(), a]));
+    const isNegativeEnabled = quiz.settings?.enableNegativeMarking !== false;
+
+    const questionBreakdown = questions.map((q: any) => {
+      const qId = q._id.toString();
+      const ans: any = answerMap.get(qId);
+      const selectedIds = ans ? ans.selectedOptionIds || [] : [];
+      const correctOptionIds = q.options.filter((o: any) => o.isCorrect).map((o: any) => o.id);
+
+      let earnedMarks = 0;
+      let deductedPenalty = 0;
+      let isCorrect = false;
+
+      if (selectedIds.length > 0) {
+        if (q.type === 'SINGLE_CHOICE' || q.type === 'TRUE_FALSE') {
+          isCorrect = selectedIds.length === 1 && correctOptionIds.includes(selectedIds[0]);
+          if (isCorrect) {
+            earnedMarks = q.defaultMarks || 2.0;
+          } else if (isNegativeEnabled && q.negativePenalty && q.negativePenalty > 0) {
+            deductedPenalty = q.negativePenalty;
+          }
+        } else if (q.type === 'MULTIPLE_CHOICE') {
+          const isExactMatch =
+            selectedIds.length === correctOptionIds.length &&
+            selectedIds.every((id: string) => correctOptionIds.includes(id));
+          isCorrect = isExactMatch;
+
+          if (quiz.settings?.multiSelectScoring === 'ALL_OR_NOTHING') {
+            if (isExactMatch) {
+              earnedMarks = q.defaultMarks || 2.0;
+            } else if (isNegativeEnabled && q.negativePenalty && q.negativePenalty > 0) {
+              deductedPenalty = q.negativePenalty;
+            }
+          } else {
+            // PARTIAL CREDIT
+            const correctSelected = selectedIds.filter((id: string) => correctOptionIds.includes(id)).length;
+            const wrongSelected = selectedIds.length - correctSelected;
+
+            if (correctOptionIds.length > 0) {
+              const markPerCorrect = (q.defaultMarks || 2.0) / correctOptionIds.length;
+              const penaltyPerWrong = isNegativeEnabled && q.negativePenalty && q.negativePenalty > 0 ? q.negativePenalty : 0;
+              if (wrongSelected > 0 && penaltyPerWrong > 0) {
+                deductedPenalty = wrongSelected * penaltyPerWrong;
+              }
+              earnedMarks = Math.max(0, correctSelected * markPerCorrect - wrongSelected * penaltyPerWrong);
+            }
+          }
+        }
+      }
+
+      return {
+        _id: qId,
+        stem: q.stem,
+        type: q.type,
+        defaultMarks: q.defaultMarks || 2.0,
+        negativePenalty: q.negativePenalty || 0,
+        selectedOptionIds: selectedIds,
+        earnedMarks: Number(earnedMarks.toFixed(2)),
+        deductedPenalty: Number(deductedPenalty.toFixed(2)),
+        isCorrect,
+        isAnswered: selectedIds.length > 0,
+        options: q.options,
+        explanation: q.explanation,
+      };
+    });
+
     const payload = {
       attempt: { ...attempt, _id: attempt._id.toString(), rank },
       quiz: { ...quiz, _id: quiz._id.toString() },
+      questionBreakdown,
     };
 
     return {

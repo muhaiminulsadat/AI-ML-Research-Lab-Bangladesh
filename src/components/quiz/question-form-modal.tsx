@@ -14,10 +14,11 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import { MathRenderer } from './math-renderer';
 import { createQuestionAction, updateQuestionAction } from '@/actions/quiz-question.action';
 import { toast } from 'react-hot-toast';
-import { Plus, Trash2, HelpCircle, Eye, Sparkles, Edit3 } from 'lucide-react';
+import { Plus, Trash2, HelpCircle, Eye, Sparkles, Edit3, ShieldAlert } from 'lucide-react';
 
 interface QuestionFormModalProps {
   open: boolean;
@@ -32,6 +33,7 @@ export function QuestionFormModal({ open, onOpenChange, onSuccess, initialData }
   const [type, setType] = useState<'SINGLE_CHOICE' | 'MULTIPLE_CHOICE' | 'TRUE_FALSE'>('SINGLE_CHOICE');
   const [difficulty, setDifficulty] = useState<'EASY' | 'MEDIUM' | 'HARD'>('MEDIUM');
   const [defaultMarks, setDefaultMarks] = useState('2.0');
+  const [enableNegativeMarking, setEnableNegativeMarking] = useState(false);
   const [negativePenalty, setNegativePenalty] = useState('0.0');
   const [explanation, setExplanation] = useState('');
   const [options, setOptions] = useState<Array<{ id: string; text: string; isCorrect: boolean }>>([
@@ -47,7 +49,9 @@ export function QuestionFormModal({ open, onOpenChange, onSuccess, initialData }
       setType(initialData.type || 'SINGLE_CHOICE');
       setDifficulty(initialData.difficulty || 'MEDIUM');
       setDefaultMarks(String(initialData.defaultMarks ?? '2.0'));
-      setNegativePenalty(String(initialData.negativePenalty ?? '0.0'));
+      const initialPenalty = Number(initialData.negativePenalty ?? 0);
+      setEnableNegativeMarking(initialPenalty > 0);
+      setNegativePenalty(String(initialPenalty));
       setExplanation(initialData.explanation || '');
       setOptions(initialData.options && initialData.options.length > 0 ? initialData.options : [
         { id: 'opt_1', text: 'Option A', isCorrect: true },
@@ -56,6 +60,8 @@ export function QuestionFormModal({ open, onOpenChange, onSuccess, initialData }
     } else if (!initialData && open) {
       setStem('');
       setExplanation('');
+      setEnableNegativeMarking(false);
+      setNegativePenalty('0.0');
     }
   }, [initialData, open]);
 
@@ -116,7 +122,7 @@ export function QuestionFormModal({ open, onOpenChange, onSuccess, initialData }
         type,
         difficulty,
         defaultMarks: parseFloat(defaultMarks) || 2.0,
-        negativePenalty: parseFloat(negativePenalty) || 0.0,
+        negativePenalty: enableNegativeMarking ? (parseFloat(negativePenalty) || 0.5) : 0.0,
         explanation: explanation || undefined,
         options,
       };
@@ -197,7 +203,7 @@ export function QuestionFormModal({ open, onOpenChange, onSuccess, initialData }
               </Select>
             </div>
             <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground uppercase tracking-wider">Marks (+)</Label>
+              <Label className="text-xs text-muted-foreground uppercase tracking-wider">Default Marks (+)</Label>
               <Input
                 type="number"
                 step="0.5"
@@ -206,16 +212,42 @@ export function QuestionFormModal({ open, onOpenChange, onSuccess, initialData }
                 className="bg-muted/40 border-border text-sm"
               />
             </div>
-            <div className="space-y-1.5">
-              <Label className="text-xs text-muted-foreground uppercase tracking-wider">Penalty (-)</Label>
-              <Input
-                type="number"
-                step="0.25"
-                value={negativePenalty}
-                onChange={(e) => setNegativePenalty(e.target.value)}
-                className="bg-muted/40 border-border text-sm"
+          </div>
+
+          {/* Negative Marking Toggle Control */}
+          <div className="p-3.5 rounded-xl border border-border/80 bg-muted/20 space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="space-y-0.5">
+                <Label className="text-sm font-semibold flex items-center gap-1.5 text-foreground">
+                  <ShieldAlert className="w-4 h-4 text-warning" /> Negative Marking Penalty
+                </Label>
+                <p className="text-xs text-muted-foreground">Deduct marks for incorrect answers on this question</p>
+              </div>
+              <Switch
+                checked={enableNegativeMarking}
+                onCheckedChange={(checked) => {
+                  setEnableNegativeMarking(checked);
+                  if (checked && (parseFloat(negativePenalty) <= 0 || !negativePenalty)) {
+                    setNegativePenalty('0.5');
+                  }
+                }}
               />
             </div>
+
+            {enableNegativeMarking && (
+              <div className="pt-2 border-t border-border/40 flex items-center justify-between gap-3">
+                <Label className="text-xs text-muted-foreground">Penalty Marks Deducted (-):</Label>
+                <Input
+                  type="number"
+                  step="0.25"
+                  min="0.1"
+                  value={negativePenalty}
+                  onChange={(e) => setNegativePenalty(e.target.value)}
+                  placeholder="e.g. 0.5"
+                  className="w-32 bg-background border-border text-sm font-mono text-destructive font-bold h-8"
+                />
+              </div>
+            )}
           </div>
 
           <div className="space-y-2">

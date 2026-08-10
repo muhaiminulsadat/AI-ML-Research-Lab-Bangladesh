@@ -34,6 +34,7 @@ export default function CreateQuizPage() {
   const [requireInstitution, setRequireInstitution] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(true);
   const [releaseAnswersOnClose, setReleaseAnswersOnClose] = useState(true);
+  const [enableNegativeMarking, setEnableNegativeMarking] = useState(true);
   const [multiSelectScoring, setMultiSelectScoring] = useState<'ALL_OR_NOTHING' | 'PARTIAL_CREDIT'>('PARTIAL_CREDIT');
   const [feedbackMode, setFeedbackMode] = useState<'IMMEDIATE_SCORE' | 'TOTAL_BLACKOUT'>('IMMEDIATE_SCORE');
 
@@ -67,6 +68,7 @@ export default function CreateQuizPage() {
           requireInstitution,
           showLeaderboard,
           releaseAnswersOnClose,
+          enableNegativeMarking,
           multiSelectScoring,
           feedbackMode,
         },
@@ -218,6 +220,10 @@ export default function CreateQuizPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div className="flex items-center justify-between p-3 rounded-lg bg-muted/20 border border-border">
+                <span className="text-xs font-medium text-foreground">Enable Negative Marking</span>
+                <Switch checked={enableNegativeMarking} onCheckedChange={setEnableNegativeMarking} />
+              </div>
               <div className="flex items-center justify-between p-3 rounded-lg bg-muted/20 border border-border">
                 <span className="text-xs font-medium text-foreground">Shuffle Questions</span>
                 <Switch checked={shuffleQuestions} onCheckedChange={setShuffleQuestions} />

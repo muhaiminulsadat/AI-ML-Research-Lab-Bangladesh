@@ -20,6 +20,7 @@ export interface IQuizAttempt extends Document {
   questionOrder: mongoose.Types.ObjectId[];
   optionOrder: Record<string, string[]>;
   score: number;
+  negativeDeductions: number;
   rank?: number;
   createdAt: Date;
   updatedAt: Date;
@@ -51,6 +52,7 @@ const QuizAttemptSchema = new Schema<IQuizAttempt>(
     questionOrder: [{ type: Schema.Types.ObjectId, ref: 'QuestionBank' }],
     optionOrder: { type: Schema.Types.Mixed, default: {} },
     score: { type: Number, default: 0 },
+    negativeDeductions: { type: Number, default: 0 },
     rank: { type: Number },
   },
   { timestamps: true }
