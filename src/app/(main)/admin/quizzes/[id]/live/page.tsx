@@ -1,14 +1,12 @@
 'use client';
 
-import React, { useState, useEffect, use } from 'react';
+import React, { useEffect, use } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { QRCodeModal } from '@/components/quiz/qr-code-modal';
 import { AnalyticsView } from '@/components/quiz/analytics-view';
-import { getLiveControlRoomDataAction, updateQuizStateAction } from '@/actions/quiz-admin.action';
-import { toast } from 'react-hot-toast';
 import { AdminGuard } from '@/components/quiz/admin-guard';
 import {
   Radio,
@@ -23,6 +21,9 @@ import {
   BarChart3,
 } from 'lucide-react';
 
+import { Skeleton } from '@/components/ui/skeleton';
+import { useQuizControlRoomStore } from '@/stores/quiz-control-room.store';
+
 interface LiveControlRoomPageProps {
   params: Promise<{ id: string }>;
 }
@@ -30,55 +31,37 @@ interface LiveControlRoomPageProps {
 export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps) {
   const { id } = use(params);
 
-  const [activeTab, setActiveTab] = useState<'live' | 'analytics'>('live');
-  const [liveData, setLiveData] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
-  const [isQrOpen, setIsQrOpen] = useState(false);
-  const [isUpdatingState, setIsUpdatingState] = useState(false);
-
-  const fetchLiveData = async () => {
-    try {
-      const res = await getLiveControlRoomDataAction(id);
-      if (res.success && res.data) {
-        setLiveData(res.data);
-      }
-    } catch {
-      // quiet poll
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const {
+    liveData,
+    isLoading,
+    isRefreshing,
+    isUpdatingState,
+    activeTab,
+    isQrOpen,
+    setActiveTab,
+    setIsQrOpen,
+    fetchLiveData,
+    updateQuizStateOptimistic,
+    resetStore,
+  } = useQuizControlRoomStore();
 
   useEffect(() => {
-    fetchLiveData();
-    const interval = setInterval(fetchLiveData, 3000);
-    return () => clearInterval(interval);
-  }, [id]);
+    fetchLiveData(id);
+    const interval = setInterval(() => fetchLiveData(id), 3000);
+    return () => {
+      clearInterval(interval);
+    };
+  }, [id, fetchLiveData]);
 
-  const handleStateChange = async (newState: string) => {
-    setIsUpdatingState(true);
-    try {
-      const res = await updateQuizStateAction(id, newState as any);
-      if (res.success) {
-        toast.success(`Quiz state transitioned to ${newState}`);
-        fetchLiveData();
-      } else {
-        toast.error(res.error || 'Failed to update state');
-      }
-    } catch {
-      toast.error('Unexpected error updating state');
-    } finally {
-      setIsUpdatingState(false);
-    }
+  useEffect(() => {
+    return () => {
+      resetStore();
+    };
+  }, [resetStore]);
+
+  const handleStateChange = (newState: 'DRAFT' | 'PUBLISHED' | 'OPEN' | 'CLOSED') => {
+    updateQuizStateOptimistic(id, newState);
   };
-
-  if (isLoading && !liveData) {
-    return (
-      <div className="flex items-center justify-center min-h-screen text-sm text-muted-foreground">
-        <RefreshCw className="w-5 h-5 animate-spin mr-2" /> Initializing Live Control Room...
-      </div>
-    );
-  }
 
   const quiz = liveData?.quiz;
   const attempts = liveData?.attempts || [];
@@ -104,10 +87,14 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
                 <Radio className="w-6 h-6 text-success animate-pulse" /> Live Control Room
               </h1>
               <Badge variant="outline" className="font-mono bg-primary/10 text-primary border-primary/20 text-xs">
-                CODE: {quiz?.code}
+                CODE: {quiz?.code || <Skeleton className="h-3 w-12 inline-block rounded" />}
               </Badge>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">{quiz?.title}</p>
+            {quiz?.title ? (
+              <p className="text-xs text-muted-foreground mt-1">{quiz.title}</p>
+            ) : (
+              <Skeleton className="h-3.5 w-48 mt-1 rounded-md" />
+            )}
           </div>
         </div>
 
@@ -140,34 +127,40 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
             <QrCode className="w-4 h-4 mr-1.5 text-primary" /> QR Code
           </Button>
 
-          {quiz?.state === 'DRAFT' && (
-            <Button
-              disabled={isUpdatingState}
-              onClick={() => handleStateChange('PUBLISHED')}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs"
-            >
-              Publish Quiz
-            </Button>
-          )}
+          {isLoading && !quiz ? (
+            <Skeleton className="h-9 w-32 rounded-md" />
+          ) : (
+            <>
+              {quiz?.state === 'DRAFT' && (
+                <Button
+                  disabled={isUpdatingState}
+                  onClick={() => handleStateChange('PUBLISHED')}
+                  className="bg-primary hover:bg-primary/90 text-primary-foreground text-xs"
+                >
+                  Publish Quiz
+                </Button>
+              )}
 
-          {(quiz?.state === 'DRAFT' || quiz?.state === 'PUBLISHED' || quiz?.state === 'CLOSED') && (
-            <Button
-              disabled={isUpdatingState}
-              onClick={() => handleStateChange('OPEN')}
-              className="bg-success hover:bg-success/90 text-success-foreground text-xs font-semibold shadow-lg shadow-success/20 active:scale-[0.98] transition-transform duration-150"
-            >
-              <Play className="w-3.5 h-3.5 mr-1" /> Open Quiz Now
-            </Button>
-          )}
+              {(quiz?.state === 'DRAFT' || quiz?.state === 'PUBLISHED' || quiz?.state === 'CLOSED') && (
+                <Button
+                  disabled={isUpdatingState}
+                  onClick={() => handleStateChange('OPEN')}
+                  className="bg-success hover:bg-success/90 text-success-foreground text-xs font-semibold shadow-lg shadow-success/20 active:scale-[0.98] transition-transform duration-150"
+                >
+                  <Play className="w-3.5 h-3.5 mr-1" /> Open Quiz Now
+                </Button>
+              )}
 
-          {quiz?.state === 'OPEN' && (
-            <Button
-              disabled={isUpdatingState}
-              onClick={() => handleStateChange('CLOSED')}
-              className="bg-destructive hover:bg-destructive/90 text-destructive-foreground text-xs font-semibold shadow-lg shadow-destructive/20 active:scale-[0.98] transition-transform duration-150"
-            >
-              <Square className="w-3.5 h-3.5 mr-1" /> Close Assessment
-            </Button>
+              {quiz?.state === 'OPEN' && (
+                <Button
+                  disabled={isUpdatingState}
+                  onClick={() => handleStateChange('CLOSED')}
+                  className="bg-destructive hover:bg-destructive/90 text-destructive-foreground text-xs font-semibold shadow-lg shadow-destructive/20 active:scale-[0.98] transition-transform duration-150"
+                >
+                  <Square className="w-3.5 h-3.5 mr-1" /> Close Assessment
+                </Button>
+              )}
+            </>
           )}
         </div>
       </div>
@@ -182,7 +175,11 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
               <CardContent className="pt-6 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider">Active In-Progress</p>
-                  <p className="text-2xl font-bold text-success mt-1">{liveData?.activeAttempts || 0}</p>
+                  {isLoading && !liveData ? (
+                    <Skeleton className="h-8 w-14 mt-1 rounded-md" />
+                  ) : (
+                    <p className="text-2xl font-bold text-success mt-1">{liveData?.activeAttempts || 0}</p>
+                  )}
                 </div>
                 <div className="p-3 rounded-xl bg-success/10 border border-success/20 text-success">
                   <Users className="w-6 h-6" />
@@ -194,7 +191,11 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
               <CardContent className="pt-6 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider">Submissions</p>
-                  <p className="text-2xl font-bold text-primary mt-1">{liveData?.submittedAttempts || 0}</p>
+                  {isLoading && !liveData ? (
+                    <Skeleton className="h-8 w-14 mt-1 rounded-md" />
+                  ) : (
+                    <p className="text-2xl font-bold text-primary mt-1">{liveData?.submittedAttempts || 0}</p>
+                  )}
                 </div>
                 <div className="p-3 rounded-xl bg-primary/10 border border-primary/20 text-primary">
                   <CheckCircle2 className="w-6 h-6" />
@@ -206,7 +207,11 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
               <CardContent className="pt-6 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider">Total Participants</p>
-                  <p className="text-2xl font-bold text-foreground mt-1">{liveData?.totalAttempts || 0}</p>
+                  {isLoading && !liveData ? (
+                    <Skeleton className="h-8 w-14 mt-1 rounded-md" />
+                  ) : (
+                    <p className="text-2xl font-bold text-foreground mt-1">{liveData?.totalAttempts || 0}</p>
+                  )}
                 </div>
                 <div className="p-3 rounded-xl bg-muted/40 border border-border text-muted-foreground">
                   <Clock className="w-6 h-6" />
@@ -218,7 +223,11 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
               <CardContent className="pt-6 flex items-center justify-between">
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider">Avg Score</p>
-                  <p className="text-2xl font-bold text-warning mt-1">{liveData?.avgScore || 0} pts</p>
+                  {isLoading && !liveData ? (
+                    <Skeleton className="h-8 w-16 mt-1 rounded-md" />
+                  ) : (
+                    <p className="text-2xl font-bold text-warning mt-1">{liveData?.avgScore || 0} pts</p>
+                  )}
                 </div>
                 <div className="p-3 rounded-xl bg-warning/10 border border-warning/20 text-warning">
                   <BarChart3 className="w-6 h-6" />
@@ -237,11 +246,31 @@ export default function LiveControlRoomPage({ params }: LiveControlRoomPageProps
                 </CardDescription>
               </div>
               <span className="text-xs text-muted-foreground font-mono flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-success animate-ping" /> Live Syncing
+                {isRefreshing ? (
+                  <RefreshCw className="w-3 h-3 text-primary animate-spin" />
+                ) : (
+                  <span className="w-2 h-2 rounded-full bg-success animate-ping" />
+                )}
+                {isRefreshing ? 'Syncing...' : 'Live Syncing'}
               </span>
             </CardHeader>
             <CardContent className="pt-4">
-              {attempts.length === 0 ? (
+              {isLoading && !liveData ? (
+                <div className="space-y-3 py-2">
+                  {Array.from({ length: 4 }).map((_, i) => (
+                    <div key={i} className="flex items-center justify-between py-2 border-b border-border/40">
+                      <div className="space-y-1">
+                        <Skeleton className="h-4 w-36 rounded-md" />
+                        <Skeleton className="h-3 w-44 rounded-md" />
+                      </div>
+                      <Skeleton className="h-4 w-28 rounded-md" />
+                      <Skeleton className="h-4 w-20 rounded-md" />
+                      <Skeleton className="h-6 w-20 rounded-full" />
+                      <Skeleton className="h-4 w-12 rounded-md" />
+                    </div>
+                  ))}
+                </div>
+              ) : attempts.length === 0 ? (
                 <div className="text-center py-8 text-xs text-muted-foreground">
                   No participants have joined yet. Share code <strong className="text-primary font-mono">{quiz?.code}</strong> or display QR Code.
                 </div>

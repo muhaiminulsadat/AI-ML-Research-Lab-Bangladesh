@@ -5,34 +5,23 @@ import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { MathRenderer } from './math-renderer';
-import { getQuizAnalyticsAction, exportQuizCsvAction } from '@/actions/quiz-admin.action';
+import { exportQuizCsvAction } from '@/actions/quiz-admin.action';
 import { toast } from 'react-hot-toast';
-import { Download, AlertTriangle, BarChart2, BookOpen, RefreshCw } from 'lucide-react';
+import { Download, AlertTriangle, BarChart2, BookOpen } from 'lucide-react';
+import { useQuizControlRoomStore } from '@/stores/quiz-control-room.store';
+import { AnalyticsSkeleton } from './skeletons';
 
 interface AnalyticsViewProps {
   quizId: string;
 }
 
 export function AnalyticsView({ quizId }: AnalyticsViewProps) {
-  const [analytics, setAnalytics] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const { analyticsData, isAnalyticsLoading, fetchAnalyticsData } = useQuizControlRoomStore();
   const [isExporting, setIsExporting] = useState(false);
 
-  const fetchAnalytics = async () => {
-    setIsLoading(true);
-    try {
-      const res = await getQuizAnalyticsAction(quizId);
-      if (res.success && res.data) {
-        setAnalytics(res.data);
-      }
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
   useEffect(() => {
-    fetchAnalytics();
-  }, [quizId]);
+    fetchAnalyticsData(quizId);
+  }, [quizId, fetchAnalyticsData]);
 
   const handleExportCsv = async () => {
     setIsExporting(true);
@@ -58,13 +47,11 @@ export function AnalyticsView({ quizId }: AnalyticsViewProps) {
     }
   };
 
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center p-12 text-sm text-muted-foreground">
-        <RefreshCw className="w-5 h-5 animate-spin mr-2" /> Computing Research Analytics...
-      </div>
-    );
+  if (isAnalyticsLoading && !analyticsData) {
+    return <AnalyticsSkeleton />;
   }
+
+  const analytics = analyticsData;
 
   const histogram = analytics?.histogram || [];
   const questionStats = analytics?.questionStats || [];
