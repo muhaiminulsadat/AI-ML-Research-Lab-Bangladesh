@@ -85,4 +85,15 @@ describe("GoogleSignInButton", () => {
 
     expect(mockSocial).not.toHaveBeenCalled();
   });
+
+  it("resets loading state when the page is restored from bfcache or shown again", async () => {
+    mockSocial.mockResolvedValueOnce({ data: { url: "https://accounts.google.com" }, error: null });
+    render(<GoogleSignInButton callbackURL="/dashboard" />);
+
+    await userEvent.click(getButton());
+    await waitFor(() => expect(getButton()).toBeDisabled());
+
+    window.dispatchEvent(new Event("pageshow"));
+    await waitFor(() => expect(getButton()).toBeEnabled());
+  });
 });

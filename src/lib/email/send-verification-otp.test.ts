@@ -70,6 +70,11 @@ describe("send-verification-otp", () => {
       expect(mockSendEmail).toHaveBeenLastCalledWith(
         expect.objectContaining({ subject: "Reset Password Verification Code" })
       );
+
+      await sendVerificationOtpEmail({ email: "a@b.com", otp: "333333", type: "change-email" });
+      expect(mockSendEmail).toHaveBeenLastCalledWith(
+        expect.objectContaining({ subject: "Change Email Verification Code" })
+      );
     });
   });
 });

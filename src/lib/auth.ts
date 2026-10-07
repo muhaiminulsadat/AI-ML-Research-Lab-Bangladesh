@@ -30,8 +30,8 @@ export const auth = betterAuth({
   trustedOrigins,
   socialProviders: {
     google: {
-      clientId: process.env.GOOGLE_CLIENT_ID as string,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      clientId: process.env.GOOGLE_CLIENT_ID || "",
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
       prompt: "select_account",
     },
   },
@@ -42,27 +42,33 @@ export const auth = betterAuth({
     additionalFields: {
       university: {
         type: "string",
+        required: false,
         input: true,
       },
       department: {
         type: "string",
+        required: false,
         input: true,
       },
       bio: {
         type: "string",
+        required: false,
         input: true,
       },
       researchInterests: {
         type: "string[]",
+        required: false,
         defaultValue: [],
         input: true,
       },
       socialLinks: {
         type: "string",
+        required: false,
         input: true,
       },
       profileImage: {
         type: "string",
+        required: false,
         input: true,
       },
     },

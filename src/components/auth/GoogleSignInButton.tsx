@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Loader2 } from "lucide-react";
 import toast from "react-hot-toast";
@@ -20,6 +20,20 @@ export default function GoogleSignInButton({
   className,
 }: GoogleSignInButtonProps) {
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    const handleRestore = () => {
+      setLoading(false);
+    };
+
+    window.addEventListener("pageshow", handleRestore);
+    document.addEventListener("visibilitychange", handleRestore);
+
+    return () => {
+      window.removeEventListener("pageshow", handleRestore);
+      document.removeEventListener("visibilitychange", handleRestore);
+    };
+  }, []);
 
   const handleClick = async () => {
     setLoading(true);

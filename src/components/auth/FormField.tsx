@@ -1,14 +1,22 @@
-import {Label} from "@/components/ui/label";
-import {Input} from "@/components/ui/input";
+import { ComponentType, ComponentProps } from "react";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { cn } from "@/lib/utils";
+
+interface FormFieldProps extends ComponentProps<typeof Input> {
+  id: string;
+  label: string;
+  icon?: ComponentType<{ className?: string }>;
+}
 
 export default function FormField({
   id,
   label,
   icon: Icon,
   disabled,
-  className = "",
+  className,
   ...props
-}) {
+}: FormFieldProps) {
   return (
     <div className="space-y-2">
       <Label htmlFor={id}>{label}</Label>
@@ -19,7 +27,7 @@ export default function FormField({
         <Input
           id={id}
           disabled={disabled}
-          className={`${Icon ? "pl-9" : ""} ${className}`}
+          className={cn(Icon && "pl-9", className)}
           {...props}
         />
       </div>

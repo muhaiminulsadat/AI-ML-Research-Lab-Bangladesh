@@ -1,12 +1,13 @@
 "use client";
-import {useState} from "react";
+
+import { useState, ChangeEvent, FormEvent } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import {Mail, Lock, Eye, EyeOff, FlaskConical, LogIn} from "lucide-react";
+import { Mail, Lock, Eye, EyeOff, LogIn } from "lucide-react";
 import toast from "react-hot-toast";
-import {Button} from "@/components/ui/button";
-import {Label} from "@/components/ui/label";
-import {Input} from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
 import {
   Card,
   CardContent,
@@ -14,9 +15,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import {authClient} from "@/lib/auth-client";
-import {useRouter} from "next/navigation";
-import FormField from "../register/_components/FormField";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
+import FormField from "@/components/auth/FormField";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 import OrDivider from "@/components/auth/OrDivider";
 
@@ -24,18 +25,18 @@ export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [formData, setFormData] = useState({email: "", password: ""});
+  const [formData, setFormData] = useState({ email: "", password: "" });
 
-  const handleChange = (e) => {
-    setFormData((prev) => ({...prev, [e.target.name]: e.target.value}));
+  const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
+    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    const {email, password} = formData;
+    const { email, password } = formData;
 
     await authClient.signIn.email(
-      {email, password},
+      { email, password },
       {
         onRequest: () => setLoading(true),
         onSuccess: () => {
@@ -47,7 +48,7 @@ export default function LoginPage() {
           toast.error(ctx.error.message || "Something went wrong.");
           setLoading(false);
         },
-      },
+      }
     );
   };
 
@@ -60,7 +61,9 @@ export default function LoginPage() {
               <Image
                 src="/logo.png"
                 alt="ML & AI Research Lab"
-                fill sizes='40px' className="object-contain brightness-0 scale-[1.15]"
+                fill
+                sizes="40px"
+                className="object-contain brightness-0 scale-[1.15]"
               />
             </div>
           </div>
@@ -84,7 +87,6 @@ export default function LoginPage() {
               required
             />
 
-            {/* Password with toggle */}
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
               <div className="relative">
@@ -103,6 +105,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   className="absolute right-3 top-2.5 text-muted-foreground hover:text-foreground"
                   tabIndex={-1}
                 >

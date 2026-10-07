@@ -1,12 +1,16 @@
 "use client";
 
-import { useState, useRef, useEffect, KeyboardEvent, ClipboardEvent } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { ArrowLeft, Loader2, MailCheck, RotateCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
 import { authClient } from "@/lib/auth-client";
-import { cn } from "@/lib/utils";
 
 interface OtpVerificationFormProps {
   email: string;
@@ -15,37 +19,25 @@ interface OtpVerificationFormProps {
 
 export default function OtpVerificationForm({ email, onBack }: OtpVerificationFormProps) {
   const router = useRouter();
-  const [digits, setDigits] = useState<string[]>(["", "", "", "", "", ""]);
+  const [otp, setOtp] = useState("");
   const [loading, setLoading] = useState(false);
   const [resending, setResending] = useState(false);
   const [countdown, setCountdown] = useState(60);
-  const inputRefs = useRef<(HTMLInputElement | null)[]>([]);
 
   useEffect(() => {
-    inputRefs.current[0]?.focus();
-  }, []);
-
-  const isCountingDown = countdown > 0;
-
-  useEffect(() => {
-    if (!isCountingDown) return;
+    if (countdown <= 0) return;
     const interval = setInterval(() => {
       setCountdown((prev) => (prev <= 1 ? 0 : prev - 1));
     }, 1000);
     return () => clearInterval(interval);
-  }, [isCountingDown]);
-
-  const otpValue = digits.join("");
+  }, [countdown]);
 
   const submitOtp = async (code: string) => {
     if (code.length !== 6 || loading) return;
 
     setLoading(true);
     await authClient.emailOtp.verifyEmail(
-      {
-        email,
-        otp: code,
-      },
+      { email, otp: code },
       {
         onRequest: () => setLoading(true),
         onSuccess: () => {
@@ -61,65 +53,20 @@ export default function OtpVerificationForm({ email, onBack }: OtpVerificationFo
     );
   };
 
-  const handleDigitChange = (index: number, value: string) => {
-    const char = value.slice(-1);
-    if (char && !/^\d$/.test(char)) return;
-
-    const nextDigits = [...digits];
-    nextDigits[index] = char;
-    setDigits(nextDigits);
-
-    if (char && index < 5) {
-      inputRefs.current[index + 1]?.focus();
-    }
-
-    const completed = nextDigits.join("");
-    if (completed.length === 6 && !nextDigits.includes("")) {
-      submitOtp(completed);
+  const handleOtpChange = (value: string) => {
+    setOtp(value);
+    if (value.length === 6) {
+      submitOtp(value);
     }
   };
 
-  const handleKeyDown = (index: number, e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Backspace") {
-      if (!digits[index] && index > 0) {
-        inputRefs.current[index - 1]?.focus();
-      }
-    } else if (e.key === "ArrowLeft" && index > 0) {
-      e.preventDefault();
-      inputRefs.current[index - 1]?.focus();
-    } else if (e.key === "ArrowRight" && index < 5) {
-      e.preventDefault();
-      inputRefs.current[index + 1]?.focus();
-    }
-  };
-
-  const handlePaste = (e: ClipboardEvent<HTMLInputElement>) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const pastedData = e.clipboardData.getData("text");
-    const digitsOnly = pastedData.replace(/\D/g, "").slice(0, 6);
-    if (!digitsOnly) return;
-
-    const nextDigits = [...digits];
-    for (let i = 0; i < 6; i++) {
-      nextDigits[i] = digitsOnly[i] || "";
-    }
-    setDigits(nextDigits);
-
-    const targetIndex = Math.min(digitsOnly.length, 5);
-    inputRefs.current[targetIndex]?.focus();
-
-    if (digitsOnly.length === 6) {
-      submitOtp(digitsOnly);
-    }
-  };
-
-  const handleVerify = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (otpValue.length !== 6) {
+    if (otp.length !== 6) {
       toast.error("Please enter the complete 6-digit code.");
       return;
     }
-    await submitOtp(otpValue);
+    await submitOtp(otp);
   };
 
   const handleResend = async () => {
@@ -127,18 +74,14 @@ export default function OtpVerificationForm({ email, onBack }: OtpVerificationFo
     setResending(true);
 
     await authClient.emailOtp.sendVerificationOtp(
-      {
-        email,
-        type: "email-verification",
-      },
+      { email, type: "email-verification" },
       {
         onRequest: () => setResending(true),
         onSuccess: () => {
           toast.success("Verification code resent to your email.");
           setResending(false);
           setCountdown(60);
-          setDigits(["", "", "", "", "", ""]);
-          inputRefs.current[0]?.focus();
+          setOtp("");
         },
         onError: (ctx) => {
           toast.error(ctx.error.message || "Failed to resend code.");
@@ -160,40 +103,31 @@ export default function OtpVerificationForm({ email, onBack }: OtpVerificationFo
         </p>
       </div>
 
-      <form onSubmit={handleVerify} className="space-y-6">
-        <div className="flex justify-center items-center gap-2 sm:gap-2.5">
-          {digits.map((digit, index) => (
-            <input
-              key={index}
-              ref={(el) => {
-                inputRefs.current[index] = el;
-              }}
-              type="text"
-              inputMode="numeric"
-              pattern="[0-9]*"
-              maxLength={1}
-              value={digit}
-              disabled={loading}
-              aria-label={`Digit ${index + 1} of 6`}
-              autoComplete={index === 0 ? "one-time-code" : "off"}
-              onChange={(e) => handleDigitChange(index, e.target.value)}
-              onKeyDown={(e) => handleKeyDown(index, e)}
-              onPaste={handlePaste}
-              className={cn(
-                "w-11 h-14 sm:w-12 sm:h-14 text-center text-xl font-mono font-semibold rounded-lg",
-                "bg-background/80 border border-input text-foreground",
-                "focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary",
-                "transition-all duration-150 active:scale-95 disabled:opacity-50",
-                digit && "border-primary/50 bg-primary/5"
-              )}
-            />
-          ))}
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="flex justify-center items-center">
+          <InputOTP
+            maxLength={6}
+            value={otp}
+            onChange={handleOtpChange}
+            disabled={loading}
+            autoFocus
+          >
+            <InputOTPGroup className="gap-2">
+              {[0, 1, 2, 3, 4, 5].map((index) => (
+                <InputOTPSlot
+                  key={index}
+                  index={index}
+                  className="w-11 h-14 sm:w-12 sm:h-14 text-xl font-mono font-semibold rounded-lg border-input"
+                />
+              ))}
+            </InputOTPGroup>
+          </InputOTP>
         </div>
 
         <Button
           type="submit"
           className="w-full active:scale-[0.98] transition-all"
-          disabled={loading || otpValue.length !== 6}
+          disabled={loading || otp.length !== 6}
         >
           {loading ? (
             <>

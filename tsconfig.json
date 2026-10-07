@@ -13,14 +13,19 @@
     "noEmit": true,
     "incremental": true,
     "module": "esnext",
-    "types": ["next", "node"],
+    "types": [
+      "next",
+      "node"
+    ],
     "esModuleInterop": true,
     "moduleResolution": "bundler",
     "ignoreDeprecations": "6.0",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     },
     "jsx": "react-jsx",
     "plugins": [
@@ -32,12 +37,13 @@
   "include": [
     "next-env.d.ts",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts",
     "**/*.mts",
     "**/*.ts",
-    "**/*.tsx"
+    "**/*.tsx",
+    ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    ".next/dev/types"
   ]
 }
