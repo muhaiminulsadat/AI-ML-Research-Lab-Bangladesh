@@ -33,6 +33,8 @@ import toast from "react-hot-toast";
 import {authClient} from "@/lib/auth-client";
 import FormField from "./_components/FormField";
 import OtpVerificationForm from "./_components/OtpVerificationForm";
+import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
+import OrDivider from "@/components/auth/OrDivider";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -165,6 +167,11 @@ export default function RegisterPage() {
               {loading ? "Creating account..." : "Sign Up"}
             </Button>
           </form>
+
+          <div className="mt-4 space-y-4">
+            <OrDivider />
+            <GoogleSignInButton callbackURL="/dashboard" disabled={loading} />
+          </div>
 
           <div className="mt-4 text-center text-sm">
             Already have an account?{" "}

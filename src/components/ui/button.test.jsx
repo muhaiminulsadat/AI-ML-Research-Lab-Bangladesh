@@ -23,6 +23,20 @@ describe('Button component', () => {
     expect(handleClick).toHaveBeenCalledTimes(1);
   });
 
+  it('uses a pointer cursor across variants', () => {
+    render(
+      <>
+        <Button>Default</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost" size="icon" aria-label="Icon" />
+      </>
+    );
+
+    for (const name of [/default/i, /outline/i, /icon/i]) {
+      expect(screen.getByRole('button', { name })).toHaveClass('cursor-pointer');
+    }
+  });
+
   it('respects disabled state', async () => {
     const user = userEvent.setup();
     const handleClick = vi.fn();

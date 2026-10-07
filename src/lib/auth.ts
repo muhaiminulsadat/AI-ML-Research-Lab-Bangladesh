@@ -34,6 +34,13 @@ export const auth = betterAuth({
     client,
   }),
   trustedOrigins,
+  socialProviders: {
+    google: {
+      clientId: process.env.GOOGLE_CLIENT_ID as string,
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
+      prompt: "select_account",
+    },
+  },
   user: {
     deleteUser: {
       enabled: true,
@@ -86,6 +93,10 @@ export const auth = betterAuth({
       "/api/auth/sign-up/email": {
         window: 60,
         max: 5,
+      },
+      "/api/auth/sign-in/social": {
+        window: 60,
+        max: 10,
       },
       "/api/auth/change-password": {
         window: 60,

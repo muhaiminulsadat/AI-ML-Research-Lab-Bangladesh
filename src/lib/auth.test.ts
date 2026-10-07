@@ -1,11 +1,16 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 
-const { mockGetSession, mockSignOut, mockRedirect, mockHeaders } = vi.hoisted(() => ({
-  mockGetSession: vi.fn(),
-  mockSignOut: vi.fn(),
-  mockRedirect: vi.fn(),
-  mockHeaders: vi.fn().mockResolvedValue(new Headers()),
-}));
+const { mockGetSession, mockSignOut, mockRedirect, mockHeaders, captured } = vi.hoisted(() => {
+  process.env.GOOGLE_CLIENT_ID = "test-google-client-id";
+  process.env.GOOGLE_CLIENT_SECRET = "test-google-client-secret";
+  return {
+    mockGetSession: vi.fn(),
+    mockSignOut: vi.fn(),
+    mockRedirect: vi.fn(),
+    mockHeaders: vi.fn().mockResolvedValue(new Headers()),
+    captured: { config: null as any },
+  };
+});
 
 vi.mock("next/headers", () => ({
   headers: () => mockHeaders(),
@@ -26,15 +31,18 @@ vi.mock("@/lib/db", () => ({
 }));
 
 vi.mock("better-auth", () => ({
-  betterAuth: vi.fn(() => ({
-    api: {
-      getSession: mockGetSession,
-      signOut: mockSignOut,
-    },
-    $Infer: {
-      Session: {},
-    },
-  })),
+  betterAuth: vi.fn((config: unknown) => {
+    captured.config = config;
+    return {
+      api: {
+        getSession: mockGetSession,
+        signOut: mockSignOut,
+      },
+      $Infer: {
+        Session: {},
+      },
+    };
+  }),
 }));
 
 vi.mock("better-auth/adapters/mongodb", () => ({
@@ -63,6 +71,28 @@ import { getCurrentUser, signOut } from "./auth";
 describe("auth utility", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  describe("Google provider config", () => {
+    it("configures Google with credentials from env", () => {
+      expect(captured.config.socialProviders.google).toEqual({
+        clientId: "test-google-client-id",
+        clientSecret: "test-google-client-secret",
+        prompt: "select_account",
+      });
+    });
+
+    it("keeps email and password sign-in enabled alongside Google", () => {
+      expect(captured.config.emailAndPassword.enabled).toBe(true);
+      expect(captured.config.emailAndPassword.requireEmailVerification).toBe(true);
+    });
+
+    it("rate limits the social sign-in endpoint", () => {
+      expect(captured.config.rateLimit.customRules["/api/auth/sign-in/social"]).toEqual({
+        window: 60,
+        max: 10,
+      });
+    });
   });
 
   describe("getCurrentUser", () => {

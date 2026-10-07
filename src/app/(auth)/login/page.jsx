@@ -3,7 +3,7 @@ import {useState} from "react";
 import Link from "next/link";
 import Image from "next/image";
 import {Mail, Lock, Eye, EyeOff, FlaskConical, LogIn} from "lucide-react";
-import {toast} from "sonner";
+import toast from "react-hot-toast";
 import {Button} from "@/components/ui/button";
 import {Label} from "@/components/ui/label";
 import {Input} from "@/components/ui/input";
@@ -17,6 +17,8 @@ import {
 import {authClient} from "@/lib/auth-client";
 import {useRouter} from "next/navigation";
 import FormField from "../register/_components/FormField";
+import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
+import OrDivider from "@/components/auth/OrDivider";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -124,6 +126,11 @@ export default function LoginPage() {
               )}
             </Button>
           </form>
+
+          <div className="mt-4 space-y-4">
+            <OrDivider />
+            <GoogleSignInButton callbackURL="/dashboard" disabled={loading} />
+          </div>
 
           <div className="mt-4 text-center text-sm">
             Don&apos;t have an account?{" "}
