@@ -7,6 +7,7 @@ import connectDB from "@/lib/db";
 import { admin, emailOTP } from "better-auth/plugins";
 import { sendVerificationOtpEmail } from "@/lib/email/send-verification-otp";
 import { buildTrustedOrigins } from "@/lib/trusted-origins";
+import { authBeforeHook } from "@/lib/auth-hooks";
 import {
   ac,
   memberRole,
@@ -28,6 +29,9 @@ export const auth = betterAuth({
     client,
   }),
   trustedOrigins,
+  hooks: {
+    before: authBeforeHook,
+  },
   socialProviders: {
     google: {
       clientId: process.env.GOOGLE_CLIENT_ID || "",

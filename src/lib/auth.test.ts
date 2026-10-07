@@ -67,6 +67,7 @@ vi.mock("better-auth/plugins/admin/access", () => ({
 }));
 
 import { getCurrentUser, signOut } from "./auth";
+import { authBeforeHook } from "./auth-hooks";
 
 describe("auth utility", () => {
   beforeEach(() => {
@@ -85,6 +86,10 @@ describe("auth utility", () => {
     it("keeps email and password sign-in enabled alongside Google", () => {
       expect(captured.config.emailAndPassword.enabled).toBe(true);
       expect(captured.config.emailAndPassword.requireEmailVerification).toBe(true);
+    });
+
+    it("registers the before hook that blocks duplicate sign-ups", () => {
+      expect(captured.config.hooks.before).toBe(authBeforeHook);
     });
 
     it("rate limits the social sign-in endpoint", () => {
