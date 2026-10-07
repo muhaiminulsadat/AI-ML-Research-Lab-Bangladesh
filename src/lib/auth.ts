@@ -6,6 +6,7 @@ import { nextCookies } from "better-auth/next-js";
 import connectDB from "@/lib/db";
 import { admin, emailOTP } from "better-auth/plugins";
 import { sendVerificationOtpEmail } from "@/lib/email/send-verification-otp";
+import { buildTrustedOrigins } from "@/lib/trusted-origins";
 import {
   ac,
   memberRole,
@@ -18,14 +19,7 @@ const mongooseInstance = await connectDB();
 const client = mongooseInstance.connection.getClient();
 const db = client.db();
 
-const trustedOrigins = [
-  process.env.NEXT_PUBLIC_BASE_URL,
-  process.env.BETTER_AUTH_URL,
-  ...(process.env.BETTER_AUTH_TRUSTED_ORIGINS?.split(",").map((s) => s.trim()) ?? []),
-  ...(process.env.NODE_ENV !== "production"
-    ? ["http://localhost:3000", "http://127.0.0.1:3000", "http://localhost:3001"]
-    : []),
-].filter(Boolean) as string[];
+const trustedOrigins = buildTrustedOrigins(process.env);
 
 export const auth = betterAuth({
   secret: process.env.BETTER_AUTH_SECRET,
