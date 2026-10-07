@@ -1,5 +1,4 @@
 "use server";
-import {auth, getAllUsers} from "@/lib/auth";
 import connectDB from "@/lib/db";
 import {convertToObject, requireAdmin} from "@/lib/utility";
 import {User} from "@/models/user.model";
@@ -117,7 +116,8 @@ export async function getMemberStats() {
   "use cache: remote";
   cacheTag("members-stats");
   try {
-    const users = await getAllUsers();
+    await connectDB();
+    const users = await User.find({}).lean();
     return {
       success: true,
       data: {
