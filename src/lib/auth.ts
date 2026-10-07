@@ -4,7 +4,8 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { nextCookies } from "better-auth/next-js";
 import connectDB from "@/lib/db";
-import { admin } from "better-auth/plugins";
+import { admin, emailOTP } from "better-auth/plugins";
+import { sendVerificationOtpEmail } from "@/lib/email/send-verification-otp";
 import {
   ac,
   memberRole,
@@ -90,7 +91,18 @@ export const auth = betterAuth({
         window: 60,
         max: 5,
       },
+      "/api/auth/email-otp/verify-email": {
+        window: 60,
+        max: 5,
+      },
+      "/api/auth/email-otp/send-verification-otp": {
+        window: 60,
+        max: 3,
+      },
     },
+  },
+  emailVerification: {
+    autoSignInAfterVerification: true,
   },
   advanced: {
     disableCSRFCheck: false,
@@ -118,10 +130,19 @@ export const auth = betterAuth({
         admin: adminRole,
       },
     }),
+    emailOTP({
+      async sendVerificationOTP({ email, otp, type }) {
+        await sendVerificationOtpEmail({ email, otp, type });
+      },
+      sendVerificationOnSignUp: true,
+      otpLength: 6,
+      expiresIn: 300,
+    }),
   ],
   emailAndPassword: {
     enabled: true,
     minPasswordLength: 6,
+    requireEmailVerification: true,
   },
 });
 

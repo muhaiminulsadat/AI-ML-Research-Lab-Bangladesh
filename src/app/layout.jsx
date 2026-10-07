@@ -61,7 +61,7 @@ export default async function RootLayout({children}) {
       className={cn(inter.variable, jetbrainsMono.variable, "antialiased dark")}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-background font-sans">
+      <body className="min-h-screen bg-background font-sans" suppressHydrationWarning>
         <Suspense fallback={null}>
           <ClientAppShell workshopSlug={workshopSlug}>
             {children}

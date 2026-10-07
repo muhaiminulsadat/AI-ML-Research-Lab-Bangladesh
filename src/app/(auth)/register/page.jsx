@@ -29,12 +29,14 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {Input} from "@/components/ui/input";
-import {toast} from "sonner";
+import toast from "react-hot-toast";
 import {authClient} from "@/lib/auth-client";
 import FormField from "./_components/FormField";
+import OtpVerificationForm from "./_components/OtpVerificationForm";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const [step, setStep] = useState("form");
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -58,9 +60,9 @@ export default function RegisterPage() {
       {
         onRequest: () => setLoading(true),
         onSuccess: () => {
-          toast.success("Account created! Welcome.");
+          toast.success("Account created! Verification code sent.");
           setLoading(false);
-          router.push("/dashboard");
+          setStep("otp");
         },
         onError: (ctx) => {
           toast.error(ctx.error.message || "Something went wrong.");
@@ -75,13 +77,22 @@ export default function RegisterPage() {
       <Card className="w-full max-w-md p-4 mx-auto">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl text-center">
-            Create an account
+            {step === "otp" ? "Verify your email" : "Create an account"}
           </CardTitle>
           <CardDescription className="text-center">
-            Join the ML & AI Research Lab community
+            {step === "otp"
+              ? "Confirm the code sent to your email"
+              : "Join the ML & AI Research Lab community"}
           </CardDescription>
         </CardHeader>
         <CardContent>
+          {step === "otp" ? (
+            <OtpVerificationForm
+              email={formData.email}
+              onBack={() => setStep("form")}
+            />
+          ) : (
+            <>
           <form onSubmit={handleSubmit} className="space-y-4">
             <FormField
               id="name"
@@ -161,6 +172,8 @@ export default function RegisterPage() {
               Sign in
             </Link>
           </div>
+            </>
+          )}
         </CardContent>
       </Card>
     </div>

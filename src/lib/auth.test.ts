@@ -47,6 +47,7 @@ vi.mock("better-auth/next-js", () => ({
 
 vi.mock("better-auth/plugins", () => ({
   admin: vi.fn(),
+  emailOTP: vi.fn(),
   createAccessControl: vi.fn(() => ({
     newRole: vi.fn(),
   })),
