@@ -19,6 +19,7 @@ import {
   FileText,
   Images,
   FileQuestion,
+  UserCheck,
 } from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
@@ -48,6 +49,7 @@ const publicLinks = [
   {href: "/workshops", label: "Workshops"},
   {href: "/courses", label: "Courses"},
   {href: "/activity", label: "Activity"},
+  {href: "/join", label: "Join Us"},
   {
     href: "mailto:contact@mlai-research-bd.org",
     label: "Contact us",
@@ -72,6 +74,7 @@ const getAppLinks = (role) => {
   if (role === "admin") {
     baseLinks.push(
       {href: "/admin", label: "Admin Panel", icon: ShieldCheck},
+      {href: "/admin/recruitment", label: "Recruitment", icon: UserCheck},
       {href: "/admin/members", label: "Manage Members", icon: Users},
       {href: "/admin/courses", label: "Manage Courses", icon: GraduationCap},
       {href: "/admin/workshops", label: "Manage Workshops", icon: Calendar},

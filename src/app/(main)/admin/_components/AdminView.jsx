@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Clock,
   FileQuestion,
+  UserCheck,
 } from "lucide-react";
 import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
 import Link from "next/link";
@@ -194,6 +195,17 @@ export default function AdminView({stats, recentUsers = []}) {
                 <p className="font-semibold text-sm">Manage Quizzes</p>
                 <p className="text-xs text-muted-foreground">
                   Question bank, bulk upload & live room controls.
+                </p>
+              </div>
+            </Link>
+            <Link href="/admin/recruitment" className="group">
+              <div className="p-4 rounded-xl border border-border/60 bg-card hover:border-primary/40 hover:shadow-lg transition-all cursor-pointer space-y-2">
+                <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:scale-110 transition-transform">
+                  <UserCheck className="w-5 h-5" />
+                </div>
+                <p className="font-semibold text-sm">Member Recruitment</p>
+                <p className="text-xs text-muted-foreground">
+                  Review applicant pool, shortlist & onboard.
                 </p>
               </div>
             </Link>
