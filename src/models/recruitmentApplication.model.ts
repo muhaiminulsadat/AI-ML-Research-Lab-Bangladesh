@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document, Model } from "mongoose";
+import mongoose, {Schema, Document, Model} from "mongoose";
 
 export interface IRecruitmentApplication extends Document {
   name: string;
@@ -149,12 +149,12 @@ const recruitmentApplicationSchema = new Schema<IRecruitmentApplication>(
   {
     timestamps: true,
     collection: "recruitment_applications",
-  }
+  },
 );
 
 export const RecruitmentApplication: Model<IRecruitmentApplication> =
   mongoose.models.RecruitmentApplication ||
   mongoose.model<IRecruitmentApplication>(
     "RecruitmentApplication",
-    recruitmentApplicationSchema
+    recruitmentApplicationSchema,
   );

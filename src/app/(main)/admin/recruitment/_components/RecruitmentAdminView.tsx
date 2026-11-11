@@ -56,8 +56,12 @@ export default function RecruitmentAdminView({
   };
 
   return (
-    <div className="space-y-6">
-      <RecruitmentStatsGrid stats={stats} />
+    <div className="space-y-5">
+      <RecruitmentStatsGrid
+        stats={stats}
+        activeStatus={status}
+        onSelectStatus={setStatus}
+      />
       <RecruitmentAdminFilter
         search={search}
         onSearchChange={setSearch}

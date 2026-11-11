@@ -1,20 +1,22 @@
 import { Badge } from "@/components/ui/badge";
-import { UserCheck } from "lucide-react";
 
 export default function RecruitmentAdminHeader() {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-white/[0.06]">
       <div className="space-y-1">
-        <div className="flex items-center gap-2">
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight">
+        <div className="flex items-center gap-2.5">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
             Member Recruitment
           </h1>
-          <Badge variant="outline" className="border-primary/40 text-primary">
-            <UserCheck className="w-3 h-3 mr-1" />
+          <Badge
+            variant="outline"
+            className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[11px] font-semibold gap-1.5 py-0.5 px-2.5"
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Active Intake
           </Badge>
         </div>
-        <p className="text-sm text-muted-foreground">
+        <p className="text-xs text-zinc-400">
           Review, shortlist, and onboard prospective lab members.
         </p>
       </div>
