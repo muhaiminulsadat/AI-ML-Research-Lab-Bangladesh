@@ -78,21 +78,21 @@ export default function Footer() {
   return (
     <footer className="mt-16 border-t md:mt-24 border-white/5 bg-[#090A0F]">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-6 py-8 md:flex md:justify-between md:gap-8">
+        <div className="flex flex-col items-center gap-6 py-8 md:flex-row md:justify-between md:gap-8">
           <Link href="/" className={cn("flex items-center gap-2.5", linkClass)}>
-            <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-primary">
+            <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-primary">
               <Image
                 src="/logo.png"
                 alt="ML & AI Research Lab Logo"
-                width={28}
-                height={28}
+                width={32}
+                height={32}
                 className="scale-[1.15] brightness-0"
               />
             </span>
             <span className="text-sm font-semibold tracking-tight text-zinc-50">ML & AI Research Lab</span>
           </Link>
 
-          <nav aria-label="Footer" className="col-span-2 row-start-2 grid grid-cols-3 gap-x-4 gap-y-3 border-t border-white/5 pt-6 text-sm md:flex md:border-0 md:pt-0 md:gap-x-6">
+          <nav aria-label="Footer" className="grid w-full max-w-sm grid-cols-3 gap-y-3 text-center text-sm md:w-auto md:max-w-none md:flex md:gap-x-6">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className={linkClass}>
                 {link.label}
@@ -100,13 +100,13 @@ export default function Footer() {
             ))}
           </nav>
 
-          <div className="-mr-2 flex items-center gap-1">
+          <div className="flex items-center gap-2">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
                 href={social.href}
                 aria-label={social.label}
-                className={cn(linkClass, "flex h-10 w-10 items-center justify-center rounded-full hover:bg-white/5")}
+                className={cn(linkClass, "flex h-9 w-9 items-center justify-center rounded-full border border-white/10 hover:border-primary/50 hover:bg-primary/10 hover:text-primary active:scale-[0.97]")}
               >
                 {social.icon}
               </a>
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex items-center justify-between gap-3 border-t border-white/5 py-5 text-xs text-zinc-500">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/5 py-5 text-xs text-zinc-500 sm:justify-between">
           <p>&copy; 2026 ML & AI Research Lab BD</p>
           <div className="flex gap-5">
             {legalLinks.map((link) => (
