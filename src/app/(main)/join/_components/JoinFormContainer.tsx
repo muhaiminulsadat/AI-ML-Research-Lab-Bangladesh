@@ -65,10 +65,10 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-16">
-      <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-10">
+      <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start lg:rounded-2xl lg:border lg:border-border lg:bg-card lg:p-7">
         {children}
-        <div className="hidden lg:block">
+        <div className="hidden border-t border-border pt-6 lg:block">
           <StepIndicator currentStep={currentStep} isComplete={isSubmitted} onStepClick={goToStep} />
         </div>
       </aside>

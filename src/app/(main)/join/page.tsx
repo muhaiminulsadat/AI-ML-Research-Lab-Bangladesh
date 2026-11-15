@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function JoinPage() {
   return (
-    <div className="mx-auto min-h-screen max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <div className="mx-auto min-h-screen max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <JoinFormContainer>
         <RecruitmentHero />
       </JoinFormContainer>

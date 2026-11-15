@@ -41,6 +41,7 @@ export default function StepIndicator({
                 onClick={() => isClickable && onStepClick?.(step.id)}
                 className={cn(
                   "flex w-full items-center gap-3.5 rounded-lg p-1.5 pr-3 text-left transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  isCurrent && "bg-muted/60",
                   isClickable && "cursor-pointer hover:bg-muted/60 active:scale-[0.97]",
                 )}
               >
