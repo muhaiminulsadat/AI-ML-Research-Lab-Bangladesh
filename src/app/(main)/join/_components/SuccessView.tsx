@@ -44,14 +44,23 @@ export default function SuccessView() {
         </p>
       </div>
 
-      <ApplicationTicket
-        referenceId={submittedId}
-        name={formData.name}
-        origin={formData.institution}
-        destination={division}
-        fields={ticketFields}
-        onCopy={copyReference}
-      />
+      <div>
+        <div aria-hidden className="relative z-10 mx-auto h-3 w-[calc(100%-1rem)] rounded-full border border-border bg-black shadow-[inset_0_2px_4px_rgb(0_0_0/0.9)]" />
+        <div className="-mt-1.5 overflow-hidden px-1 pb-8 pt-1.5">
+          <div className="duration-1000 ease-out animate-in fade-in-0 slide-in-from-top-[70%] fill-mode-backwards motion-reduce:animate-none">
+            <div className="-rotate-1 transition-transform duration-300 ease-out hover:rotate-0 hover:scale-[1.01] motion-reduce:rotate-0">
+              <ApplicationTicket
+                referenceId={submittedId}
+                name={formData.name}
+                origin={formData.institution}
+                destination={division}
+                fields={ticketFields}
+                onCopy={copyReference}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
 
       <ApplicationTimeline />
 

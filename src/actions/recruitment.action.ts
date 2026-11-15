@@ -4,6 +4,8 @@ import connectDB from "@/lib/db";
 import { requireAdmin } from "@/lib/utility";
 import { RecruitmentApplication } from "@/models/recruitmentApplication.model";
 import { User } from "@/models/user.model";
+import { Counter } from "@/models/counter.model";
+import { formatReferenceCode } from "@/lib/referenceCode";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { RecruitmentStatus, RecruitmentStats } from "@/constants/recruitment";
@@ -59,15 +61,25 @@ export async function submitRecruitmentApplication(rawInput: unknown) {
       };
     }
 
+    const year = new Date().getFullYear();
+    const counter = await Counter.findOneAndUpdate(
+      { _id: `recruitment-${year}` },
+      { $inc: { seq: 1 } },
+      { new: true, upsert: true },
+    ).lean();
+    if (!counter) throw new Error("Could not generate a reference code.");
+    const referenceCode = formatReferenceCode(year, counter.seq);
+
     const application = await RecruitmentApplication.create({
       ...data,
       email: normalizedEmail,
+      referenceCode,
     });
 
     return {
       success: true,
       message: "Application submitted successfully.",
-      data: { id: application._id.toString() },
+      data: { id: application._id.toString(), referenceCode },
     };
   } catch (error: any) {
     return {
@@ -107,6 +119,7 @@ export async function adminGetRecruitmentApplications(params?: {
         { email: searchRegex },
         { institution: searchRegex },
         { department: searchRegex },
+        { referenceCode: searchRegex },
       ];
     }
 

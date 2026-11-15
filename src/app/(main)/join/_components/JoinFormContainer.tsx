@@ -48,7 +48,7 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
     }
 
     toast.success("Application submitted successfully!");
-    setSubmitted(result.data?.id || null);
+    setSubmitted(result.data?.referenceCode || result.data?.id || null);
   };
 
   const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {

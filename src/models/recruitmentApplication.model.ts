@@ -21,6 +21,7 @@ export interface IRecruitmentApplication extends Document {
   cvLink: string;
   statementOfPurpose: string;
   priorExperience?: string;
+  referenceCode?: string;
   status: "pending" | "under_review" | "shortlisted" | "accepted" | "rejected";
   reviewedBy?: mongoose.Types.ObjectId | null;
   reviewedAt?: Date | null;
@@ -124,6 +125,12 @@ const recruitmentApplicationSchema = new Schema<IRecruitmentApplication>(
     },
     priorExperience: {
       type: String,
+      trim: true,
+    },
+    referenceCode: {
+      type: String,
+      unique: true,
+      sparse: true,
       trim: true,
     },
     status: {

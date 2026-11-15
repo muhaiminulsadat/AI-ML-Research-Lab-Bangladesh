@@ -39,7 +39,7 @@ export function toCode(text: string) {
 }
 
 function Barcode({ value }: { value: string }) {
-  const bars = Array.from(value).map((char) => (parseInt(char, 36) % 3) + 1);
+  const bars = Array.from(value.replace(/[^a-z0-9]/gi, "")).map((char) => (parseInt(char, 36) % 3) + 1);
   return (
     <div aria-hidden className="flex h-9 items-stretch gap-[2px]">
       {bars.map((width, i) => (
@@ -59,12 +59,12 @@ function Waves({ className }: { className?: string }) {
 }
 
 export default function ApplicationTicket({ referenceId, name, origin, destination, fields, status = "pending", onCopy }: ApplicationTicketProps) {
-  const ticketNo = referenceId ? referenceId.slice(-6).toUpperCase() : null;
+  const ticketNo = referenceId ? (referenceId.split("-").pop() ?? referenceId).slice(-6).toUpperCase() : null;
 
   return (
     <div
       style={SCALLOP}
-      className="flex flex-col overflow-hidden rounded-md text-sky-950 shadow-[0_12px_32px_-12px_rgb(0_0_0/0.6)] animate-in fade-in-0 zoom-in-95 duration-500 ease-out motion-reduce:animate-none sm:flex-row"
+      className="flex flex-col overflow-hidden rounded-md text-sky-950 shadow-[0_18px_40px_-14px_rgb(0_0_0/0.7)] sm:flex-row"
     >
       <div className="flex shrink-0 flex-col justify-between gap-4 bg-sky-950 px-5 py-6 text-white sm:w-40">
         <p className="text-xs font-bold leading-tight tracking-tight">

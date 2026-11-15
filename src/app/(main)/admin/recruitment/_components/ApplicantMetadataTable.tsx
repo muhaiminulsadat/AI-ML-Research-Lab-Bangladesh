@@ -33,6 +33,7 @@ export default function ApplicantMetadataTable({
     "border-white/10 bg-white/[0.04] text-zinc-300";
 
   const rows = [
+    { label: "Reference", value: application.referenceCode || "—" },
     { label: "University", value: application.institution, highlight: true },
     { label: "Department", value: application.department },
     { label: "Degree Level", value: degreeLabel },

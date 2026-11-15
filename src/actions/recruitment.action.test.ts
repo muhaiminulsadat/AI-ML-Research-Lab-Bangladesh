@@ -17,6 +17,7 @@ const {
   mockUserFindOne,
   mockUserCreate,
   mockRevalidatePath,
+  mockCounterFindOneAndUpdate,
 } = vi.hoisted(() => ({
   mockRequireAdmin: vi.fn(),
   mockApplicationFindOne: vi.fn(),
@@ -28,6 +29,7 @@ const {
   mockUserFindOne: vi.fn(),
   mockUserCreate: vi.fn(),
   mockRevalidatePath: vi.fn(),
+  mockCounterFindOneAndUpdate: vi.fn(),
 }));
 
 vi.mock("@/lib/db", () => ({
@@ -50,6 +52,12 @@ vi.mock("@/models/recruitmentApplication.model", () => ({
     aggregate: (...args: any[]) => mockApplicationAggregate(...args),
     findByIdAndUpdate: (...args: any[]) => mockApplicationFindByIdAndUpdate(...args),
     findById: (...args: any[]) => mockApplicationFindById(...args),
+  },
+}));
+
+vi.mock("@/models/counter.model", () => ({
+  Counter: {
+    findOneAndUpdate: (...args: any[]) => mockCounterFindOneAndUpdate(...args),
   },
 }));
 
@@ -111,13 +119,39 @@ describe("recruitment.action", () => {
     mockApplicationFindOne.mockReturnValueOnce({
       lean: vi.fn().mockResolvedValueOnce(null),
     });
+    mockCounterFindOneAndUpdate.mockReturnValueOnce({
+      lean: vi.fn().mockResolvedValueOnce({ _id: "recruitment-2026", seq: 42 }),
+    });
     mockApplicationCreate.mockResolvedValueOnce({
       _id: { toString: () => "created_app_1" },
     });
 
+    const year = new Date().getFullYear();
+    const expectedCode = `RCT-${String(year % 100).padStart(2, "0")}-0042`;
     const res = await submitRecruitmentApplication(validPayload);
     expect(res.success).toBe(true);
     expect(res.data?.id).toBe("created_app_1");
+    expect(res.data?.referenceCode).toBe(expectedCode);
+    expect(mockCounterFindOneAndUpdate).toHaveBeenCalledWith(
+      { _id: `recruitment-${year}` },
+      { $inc: { seq: 1 } },
+      { new: true, upsert: true },
+    );
+    expect(mockApplicationCreate).toHaveBeenCalledWith(expect.objectContaining({ referenceCode: expectedCode }));
+  });
+
+  it("fails without creating an application when the counter cannot be read", async () => {
+    mockApplicationFindOne.mockReturnValueOnce({
+      lean: vi.fn().mockResolvedValueOnce(null),
+    });
+    mockCounterFindOneAndUpdate.mockReturnValueOnce({
+      lean: vi.fn().mockResolvedValueOnce(null),
+    });
+
+    const res = await submitRecruitmentApplication(validPayload);
+    expect(res.success).toBe(false);
+    expect(res.message).toBe("Could not generate a reference code.");
+    expect(mockApplicationCreate).not.toHaveBeenCalled();
   });
 
   it("blocks non-admin users from fetching applications", async () => {

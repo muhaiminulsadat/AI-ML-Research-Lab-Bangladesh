@@ -79,6 +79,7 @@ export default function RecruitmentTable({
               <TableCell className="py-3.5">
                 <div className="font-semibold text-xs text-zinc-100">{app.name}</div>
                 <div className="text-[11px] text-zinc-400">{app.email}</div>
+                {app.referenceCode && <div className="font-mono text-[10px] text-zinc-500">{app.referenceCode}</div>}
               </TableCell>
               <TableCell className="py-3.5">
                 <div className="text-xs font-medium text-zinc-200">{app.institution}</div>
