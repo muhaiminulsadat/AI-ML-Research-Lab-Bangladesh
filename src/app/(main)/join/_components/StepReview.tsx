@@ -8,6 +8,7 @@ import {
   EXPERIENCE_LEVELS,
 } from "@/constants/recruitment";
 import ReviewSection, { ReviewItem } from "./ReviewSection";
+import ReviewApplicantCard from "./ReviewApplicantCard";
 
 function ReviewLink({ href }: { href: string }) {
   return (
@@ -33,28 +34,39 @@ export default function StepReview() {
     { label: "LinkedIn", href: formData.linkedin },
     { label: "Website / Scholar", href: formData.portfolio },
   ].filter((link) => link.href);
+  const degreeLabel = ACADEMIC_LEVEL_LABELS[formData.academicLevel] || formData.academicLevel;
+  const divisionLabel = DIVISION_LABELS[formData.division] || formData.division;
+  const hoursLabel = WEEKLY_HOURS_LABELS[formData.weeklyHours] || formData.weeklyHours;
 
   return (
-    <div className="space-y-6">
-      <ReviewSection title="Academic" onEdit={() => goToStep(1)}>
+    <div className="space-y-4">
+      <ReviewApplicantCard
+        name={formData.name}
+        email={formData.email}
+        institution={formData.institution}
+        department={formData.department}
+        tags={[degreeLabel, divisionLabel, hoursLabel].filter(Boolean)}
+      />
+
+      <ReviewSection title="Academic" step={1} onEdit={() => goToStep(1)}>
         <ReviewItem label="Name">{formData.name}</ReviewItem>
         <ReviewItem label="Email">{formData.email}</ReviewItem>
         <ReviewItem label="Phone"><span className="tabular-nums">{formData.phone}</span></ReviewItem>
         <ReviewItem label="University">{formData.institution}</ReviewItem>
         <ReviewItem label="Department">{formData.department}</ReviewItem>
-        <ReviewItem label="Degree">{ACADEMIC_LEVEL_LABELS[formData.academicLevel] || formData.academicLevel}</ReviewItem>
+        <ReviewItem label="Degree">{degreeLabel}</ReviewItem>
         <ReviewItem label="Standing">{formData.academicYear}</ReviewItem>
         <ReviewItem label="Graduation / Session"><span className="tabular-nums">{formData.expectedGraduation}</span></ReviewItem>
         {formData.studentId && <ReviewItem label="Student ID"><span className="tabular-nums">{formData.studentId}</span></ReviewItem>}
         {formData.cgpa && <ReviewItem label="CGPA"><span className="tabular-nums">{formData.cgpa}</span></ReviewItem>}
       </ReviewSection>
 
-      <ReviewSection title="Track" onEdit={() => goToStep(2)}>
-        <ReviewItem label="Division">{DIVISION_LABELS[formData.division] || formData.division}</ReviewItem>
+      <ReviewSection title="Track" step={2} onEdit={() => goToStep(2)}>
+        <ReviewItem label="Division">{divisionLabel}</ReviewItem>
         <ReviewItem label="Experience">{experienceLabel}</ReviewItem>
-        <ReviewItem label="Commitment">{WEEKLY_HOURS_LABELS[formData.weeklyHours] || formData.weeklyHours}</ReviewItem>
+        <ReviewItem label="Commitment">{hoursLabel}</ReviewItem>
         {formData.researchInterests.length > 0 && (
-          <ReviewItem label="Interests" className="sm:col-span-2">
+          <ReviewItem label="Interests" stacked>
             <span className="flex flex-wrap gap-1.5 pt-0.5">
               {formData.researchInterests.map((interest) => (
                 <Badge key={interest} variant="secondary" className="text-xs font-medium">
@@ -66,16 +78,16 @@ export default function StepReview() {
         )}
       </ReviewSection>
 
-      <ReviewSection title="Profile" onEdit={() => goToStep(3)}>
-        <ReviewItem label="Resume" className="sm:col-span-2"><ReviewLink href={formData.cvLink} /></ReviewItem>
+      <ReviewSection title="Profile" step={3} onEdit={() => goToStep(3)}>
+        <ReviewItem label="Resume"><ReviewLink href={formData.cvLink} /></ReviewItem>
         {links.map((link) => (
           <ReviewItem key={link.label} label={link.label}><ReviewLink href={link.href} /></ReviewItem>
         ))}
-        <ReviewItem label="Statement of Purpose" className="sm:col-span-2">
+        <ReviewItem label="Statement of Purpose" stacked>
           <span className="block whitespace-pre-wrap font-normal leading-relaxed text-foreground/90">{formData.statementOfPurpose}</span>
         </ReviewItem>
         {formData.priorExperience && (
-          <ReviewItem label="Prior Projects or Publications" className="sm:col-span-2">
+          <ReviewItem label="Prior Projects or Publications" stacked>
             <span className="block whitespace-pre-wrap font-normal leading-relaxed text-foreground/90">{formData.priorExperience}</span>
           </ReviewItem>
         )}
