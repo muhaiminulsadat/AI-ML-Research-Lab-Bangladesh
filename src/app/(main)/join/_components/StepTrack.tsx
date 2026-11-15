@@ -1,4 +1,4 @@
-import { ClipboardList, Cpu, FlaskConical, type LucideIcon } from "lucide-react";
+import { Briefcase, ClipboardList, Cpu, FlaskConical, Scale, type LucideIcon } from "lucide-react";
 import { useRecruitmentFormStore } from "@/stores/recruitmentForm.store";
 import {
   RECRUITMENT_DIVISIONS,
@@ -12,9 +12,11 @@ import ChoiceGroup from "./ChoiceGroup";
 import InterestPicker from "./InterestPicker";
 
 const DIVISION_ICONS: Record<RecruitmentDivision, LucideIcon> = {
+  administration: ClipboardList,
   research: FlaskConical,
-  ict_engineering: Cpu,
-  operations_admin: ClipboardList,
+  ict: Cpu,
+  law: Scale,
+  executives: Briefcase,
 };
 
 const DIVISION_OPTIONS = RECRUITMENT_DIVISIONS.map((div) => ({
@@ -38,7 +40,7 @@ export default function StepTrack() {
           value={formData.division}
           onChange={(val) => setField("division", val)}
           error={errors.division}
-          className="grid-cols-1 md:grid-cols-3"
+          className="grid-cols-1 sm:grid-cols-6 sm:*:col-span-2 sm:[&>*:nth-last-child(-n+2)]:col-span-3"
         />
       </FormSection>
 

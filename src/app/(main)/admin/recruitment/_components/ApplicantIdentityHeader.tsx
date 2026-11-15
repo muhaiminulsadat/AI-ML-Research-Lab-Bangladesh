@@ -22,9 +22,11 @@ const STATUS_VARIANTS: Record<RecruitmentStatus, { dot: string; className: strin
 };
 
 const DIVISION_STYLES: Record<string, string> = {
+  administration: "border-amber-500/30 bg-amber-500/10 text-amber-300",
   research: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-  ict_engineering: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
-  operations_admin: "border-amber-500/30 bg-amber-500/10 text-amber-300",
+  ict: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
+  law: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
+  executives: "border-rose-500/30 bg-rose-500/10 text-rose-300",
 };
 
 const LINK_CHIPS = [

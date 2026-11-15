@@ -30,7 +30,7 @@ describe("ApplicantDetailSheet", () => {
     expectedGraduation: "2026",
     studentId: "2104183",
     cgpa: "3.95",
-    division: "ict_engineering",
+    division: "ict",
     experienceLevel: "beginner",
     weeklyHours: "10_to_15",
     researchInterests: ["MLOps & Systems", "Bangla NLP & LLMs"],
@@ -83,7 +83,7 @@ describe("ApplicantDetailSheet", () => {
     expect(screen.getByText("sadat078466@gmail.com")).toBeInTheDocument();
     expect(screen.getByText("+8801998761247")).toBeInTheDocument();
     expect(screen.getAllByText("Pending")).toHaveLength(2);
-    expect(screen.getAllByText("ICT & Engineering").length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText("ICT").length).toBeGreaterThanOrEqual(1);
   });
 
   it("offers one-tap contact actions and copy buttons", () => {

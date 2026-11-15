@@ -9,7 +9,7 @@ import { Counter } from "@/models/counter.model";
 import { formatReferenceCode } from "@/lib/referenceCode";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { RecruitmentStatus, RecruitmentStats } from "@/constants/recruitment";
+import { DIVISION_VALUES, RecruitmentStatus, RecruitmentStats } from "@/constants/recruitment";
 
 const applicationSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters."),
@@ -22,7 +22,7 @@ const applicationSchema = z.object({
   studentId: z.string().trim().optional(),
   academicYear: z.string().trim().optional(),
   cgpa: z.string().trim().optional(),
-  division: z.enum(["research", "ict_engineering", "operations_admin"]),
+  division: z.enum(DIVISION_VALUES),
   researchInterests: z.array(z.string()).default([]),
   experienceLevel: z.enum(["beginner", "intermediate", "advanced"]),
   weeklyHours: z.enum(["lt_5", "5_to_10", "10_to_15", "gt_15"]),

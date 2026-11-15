@@ -1,4 +1,5 @@
 import mongoose, {Schema, Document, Model} from "mongoose";
+import {DIVISION_VALUES, type RecruitmentDivision} from "@/constants/recruitment";
 
 export interface IRecruitmentApplication extends Document {
   name: string;
@@ -11,7 +12,7 @@ export interface IRecruitmentApplication extends Document {
   studentId?: string;
   academicYear?: string;
   cgpa?: string;
-  division: "research" | "ict_engineering" | "operations_admin";
+  division: RecruitmentDivision;
   researchInterests: string[];
   experienceLevel: "beginner" | "intermediate" | "advanced";
   weeklyHours: "lt_5" | "5_to_10" | "10_to_15" | "gt_15";
@@ -83,7 +84,7 @@ const recruitmentApplicationSchema = new Schema<IRecruitmentApplication>(
     },
     division: {
       type: String,
-      enum: ["research", "ict_engineering", "operations_admin"],
+      enum: [...DIVISION_VALUES],
       required: true,
       index: true,
     },

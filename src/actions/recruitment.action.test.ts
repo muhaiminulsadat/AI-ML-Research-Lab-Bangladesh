@@ -122,6 +122,22 @@ describe("recruitment.action", () => {
     expect(res.message).toBe("Invalid email address.");
   });
 
+  it("rejects legacy and unknown divisions before touching the database", async () => {
+    for (const division of ["ict_engineering", "operations_admin", "directors"]) {
+      const res = await submitRecruitmentApplication({ ...validPayload, division: division as "research" });
+      expect(res.success).toBe(false);
+    }
+    expect(mockApplicationFindOne).not.toHaveBeenCalled();
+  });
+
+  it("accepts every current division", async () => {
+    for (const division of ["administration", "research", "ict", "law", "executives"] as const) {
+      mockApplicationFindOne.mockReturnValueOnce({ lean: vi.fn().mockResolvedValueOnce({ _id: "x", status: "pending" }) });
+      const res = await submitRecruitmentApplication({ ...validPayload, division });
+      expect(res.message).toContain("already under review");
+    }
+  });
+
   it("rejects submission if active application already exists for email", async () => {
     mockApplicationFindOne.mockReturnValueOnce({
       lean: vi.fn().mockResolvedValueOnce({ _id: "existing_1", status: "pending" }),

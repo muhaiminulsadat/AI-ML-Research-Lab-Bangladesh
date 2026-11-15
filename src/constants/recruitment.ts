@@ -17,13 +17,22 @@ export const ACADEMIC_YEARS = [
 
 export type AcademicYear = (typeof ACADEMIC_YEARS)[number]["value"];
 
-export const RECRUITMENT_DIVISIONS = [
-  { value: "research", label: "Research Division" },
-  { value: "ict_engineering", label: "ICT & Engineering" },
-  { value: "operations_admin", label: "Operations & Admin" },
-] as const;
+export const DIVISION_VALUES = ["administration", "research", "ict", "law", "executives"] as const;
 
-export type RecruitmentDivision = (typeof RECRUITMENT_DIVISIONS)[number]["value"];
+export type RecruitmentDivision = (typeof DIVISION_VALUES)[number];
+
+export const DIVISION_LABELS: Record<string, string> = {
+  administration: "Administration",
+  research: "Research",
+  ict: "ICT",
+  law: "Law",
+  executives: "Executives",
+};
+
+export const RECRUITMENT_DIVISIONS = DIVISION_VALUES.map((value) => ({
+  value,
+  label: DIVISION_LABELS[value],
+}));
 
 export const EXPERIENCE_LEVELS = [
   { value: "beginner", label: "Beginner" },
@@ -67,12 +76,6 @@ export const STATUS_LABELS: Record<string, string> = {
   shortlisted: "Shortlisted",
   accepted: "Accepted",
   rejected: "Rejected",
-};
-
-export const DIVISION_LABELS: Record<string, string> = {
-  research: "Research Division",
-  ict_engineering: "ICT & Engineering",
-  operations_admin: "Operations & Admin",
 };
 
 export const WEEKLY_HOURS_LABELS: Record<string, string> = {

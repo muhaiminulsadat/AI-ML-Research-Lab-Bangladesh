@@ -3,6 +3,7 @@
 import { Input } from "@/components/ui/input";
 import { Search, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { RECRUITMENT_DIVISIONS } from "@/constants/recruitment";
 
 interface RecruitmentAdminFilterProps {
   search: string;
@@ -21,12 +22,7 @@ const statusOptions = [
   { value: "rejected", label: "Rejected" },
 ];
 
-const divisionOptions = [
-  { value: "all", label: "All Divisions" },
-  { value: "research", label: "Research" },
-  { value: "ict_engineering", label: "ICT" },
-  { value: "operations_admin", label: "Operations" },
-];
+const divisionOptions = [{ value: "all", label: "All Divisions" }, ...RECRUITMENT_DIVISIONS];
 
 export default function RecruitmentAdminFilter({
   search,
