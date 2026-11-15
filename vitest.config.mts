@@ -20,6 +20,7 @@ export default defineConfig({
       ],
     },
     alias: {
+      '@imagekit/next': path.resolve(import.meta.dirname, './node_modules/@imagekit/next/dist/client/index-esm.js'),
       '@': path.resolve(import.meta.dirname, './src'),
     },
   },

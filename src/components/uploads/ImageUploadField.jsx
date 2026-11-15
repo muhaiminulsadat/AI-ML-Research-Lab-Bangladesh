@@ -2,7 +2,7 @@
 
 import {useEffect, useRef, useState} from "react";
 import Image from "next/image";
-import {upload} from "@imagekit/next";
+import {uploadToImageKit} from "@/lib/imagekitUpload";
 import {Camera, Loader2, Upload, UploadCloud} from "lucide-react";
 import {toast} from "sonner";
 
@@ -67,45 +67,14 @@ export default function ImageUploadField({
     setProgress(0);
 
     try {
-      const authResponse = await fetch("/api/imagekit-auth");
-
-      let authData;
-      if (
-        authResponse.headers.get("content-type")?.includes("application/json")
-      ) {
-        authData = await authResponse.json();
-      } else {
-        const text = await authResponse.text();
-        console.error("Auth Response was not JSON:", text.substring(0, 100));
-        throw new Error("Invalid response from auth endpoint");
-      }
-
-      if (!authResponse.ok) {
-        throw new Error(authData.message || "Failed to authenticate");
-      }
-
-      console.log("Starting upload to ImageKit with", authData);
-
-      const response = await upload({
+      const response = await uploadToImageKit({
         file,
-        fileName: fileName || file.name,
-        useUniqueFileName,
-        token: authData.token,
-        signature: authData.signature,
-        expire: authData.expire,
         folder,
-        publicKey: process.env.NEXT_PUBLIC_IMAGEKIT_PUBLIC_KEY || "",
-        urlEndpoint: process.env.NEXT_PUBLIC_IMAGEKIT_URL_ENDPOINT || "",
-        onProgress: (event) => {
-          const percent = Math.round((event.loaded / event.total) * 100);
-          setProgress(percent);
-        },
+        fileName,
+        useUniqueFileName,
+        onProgress: setProgress,
       });
-
-      const uploadedUrl = response?.url
-        ? `${response.url}?t=${Date.now()}`
-        : "";
-      if (response?.url) response.url = uploadedUrl;
+      const uploadedUrl = response?.url || "";
 
       setFile(null);
       setPreviewUrl(uploadedUrl);

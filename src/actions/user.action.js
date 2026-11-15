@@ -8,6 +8,7 @@ import {getCurrentUser} from "@/lib/auth";
 import {Enrollment} from "@/models/enrollment.model";
 
 import {z} from "zod";
+import {profileSchema} from "@/lib/profileSchema";
 
 const registerSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -16,20 +17,6 @@ const registerSchema = z.object({
   university: z.string().optional(),
 });
 
-const profileSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  bio: z.string().max(500, "Bio must be less than 500 characters.").optional(),
-  university: z.string().optional(),
-  researchInterests: z.array(z.string()).optional(),
-  socialLinks: z
-    .record(z.string(), z.string().url("Invalid URL format.").or(z.literal("")))
-    .optional(),
-  profileImage: z
-    .string()
-    .url("Invalid image URL.")
-    .or(z.literal(""))
-    .optional(),
-});
 
 export async function registerUser(formData) {
   try {

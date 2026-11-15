@@ -67,7 +67,7 @@ export default function ProfileView({ user, enrollments, coverPhoto }: ProfileVi
         </div>
       </div>
 
-      <ProfileDialogs user={user} />
+      <ProfileDialogs user={user} coverPhoto={coverPhoto} />
     </div>
   );
 }
