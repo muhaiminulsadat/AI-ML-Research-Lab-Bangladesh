@@ -38,7 +38,7 @@ export default function StepTrack() {
           value={formData.division}
           onChange={(val) => setField("division", val)}
           error={errors.division}
-          className="grid-cols-1 sm:grid-cols-3"
+          className="grid-cols-1 md:grid-cols-3"
         />
       </FormSection>
 
@@ -51,7 +51,7 @@ export default function StepTrack() {
           value={formData.experienceLevel}
           onChange={(val) => setField("experienceLevel", val)}
           error={errors.experienceLevel}
-          className="grid-cols-3"
+          className="grid-cols-1 min-[420px]:grid-cols-3"
         />
         <ChoiceGroup
           id="weeklyHours"

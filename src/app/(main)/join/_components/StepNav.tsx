@@ -19,7 +19,7 @@ export default function StepNav({
   const isLast = currentStep === totalSteps;
 
   return (
-    <div className="flex items-center justify-between gap-3 border-t border-border px-6 py-4 sm:px-8">
+    <div className="flex items-center justify-between gap-3 border-t border-border px-4 py-4 sm:px-8">
       {currentStep > 1 ? (
         <Button
           type="button"
@@ -38,7 +38,7 @@ export default function StepNav({
       <Button
         type="submit"
         disabled={isSubmitting}
-        className={`h-10 min-w-36 gap-2 px-5 font-semibold ${PRESS}`}
+        className={`h-10 min-w-32 gap-2 px-5 sm:min-w-36 font-semibold ${PRESS}`}
       >
         {!isLast && (
           <>

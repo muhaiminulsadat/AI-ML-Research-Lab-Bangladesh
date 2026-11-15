@@ -78,7 +78,7 @@ export default function Footer() {
   return (
     <footer className="mt-16 border-t md:mt-24 border-white/5 bg-[#090A0F]">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-6 py-10 md:flex-row md:justify-between md:gap-8 md:py-8">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-6 py-8 md:flex md:justify-between md:gap-8">
           <Link href="/" className={cn("flex items-center gap-2.5", linkClass)}>
             <span className="flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-primary">
               <Image
@@ -92,7 +92,7 @@ export default function Footer() {
             <span className="text-sm font-semibold tracking-tight text-zinc-50">ML & AI Research Lab</span>
           </Link>
 
-          <nav aria-label="Footer" className="flex max-w-xs flex-wrap justify-center gap-x-5 gap-y-3 text-sm md:max-w-none md:gap-x-6">
+          <nav aria-label="Footer" className="col-span-2 row-start-2 grid grid-cols-3 gap-x-4 gap-y-3 border-t border-white/5 pt-6 text-sm md:flex md:border-0 md:pt-0 md:gap-x-6">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} className={linkClass}>
                 {link.label}
@@ -100,7 +100,7 @@ export default function Footer() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1 md:-mr-2">
+          <div className="-mr-2 flex items-center gap-1">
             {socialLinks.map((social) => (
               <a
                 key={social.label}
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col-reverse items-center gap-3 border-t border-white/5 py-6 text-xs text-zinc-500 sm:flex-row sm:justify-between sm:py-5">
+        <div className="flex items-center justify-between gap-3 border-t border-white/5 py-5 text-xs text-zinc-500">
           <p>&copy; 2026 ML & AI Research Lab BD</p>
           <div className="flex gap-5">
             {legalLinks.map((link) => (

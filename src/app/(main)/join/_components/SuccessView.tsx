@@ -20,7 +20,7 @@ export default function SuccessView() {
   };
 
   return (
-    <div className="space-y-7 px-6 py-10 animate-in fade-in-0 zoom-in-95 duration-300 ease-out motion-reduce:animate-none sm:px-10">
+    <div className="space-y-7 px-4 py-8 sm:py-10 animate-in fade-in-0 zoom-in-95 duration-300 ease-out motion-reduce:animate-none sm:px-10">
       <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary">
         <CheckCircle2 aria-hidden className="size-6" />
       </span>

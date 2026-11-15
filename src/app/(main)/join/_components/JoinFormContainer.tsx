@@ -65,7 +65,7 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
   };
 
   return (
-    <div className="grid gap-10 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-10">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-10">
       <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start lg:rounded-2xl lg:border lg:border-border lg:bg-card lg:p-7">
         {children}
         <div className="hidden border-t border-border pt-6 lg:block">
@@ -84,7 +84,7 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
               <StepProgress currentStep={currentStep} />
             </div>
             <form noValidate onSubmit={handleFormSubmit} className={PANEL_CLASS}>
-              <header className="border-b border-border px-6 py-5 sm:px-8">
+              <header className="border-b border-border px-4 py-4 sm:px-8 sm:py-5">
                 <p aria-live="polite" className="text-xs font-medium tabular-nums text-muted-foreground">
                   Step {step.id} of {totalSteps}
                 </p>
@@ -92,7 +92,7 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
               </header>
               <div
                 key={currentStep}
-                className="px-6 py-7 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-out motion-reduce:animate-none sm:px-8"
+                className="px-4 py-6 sm:py-7 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-out motion-reduce:animate-none sm:px-8"
               >
                 {STEP_VIEWS[currentStep]?.()}
               </div>

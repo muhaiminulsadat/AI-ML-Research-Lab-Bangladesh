@@ -51,8 +51,8 @@ export default function StepAcademic() {
             <Input id="expectedGraduation" className={`${INPUT_CLASS} tabular-nums`} value={formData.expectedGraduation} onChange={(e) => setField("expectedGraduation", e.target.value)} placeholder="e.g. 2026 or 2021-22" {...fieldAria("expectedGraduation", errors.expectedGraduation)} />
           </FormField>
         </div>
-        <ChoiceGroup id="academicLevel" label="Degree / Academic Level" required options={ACADEMIC_LEVELS} value={formData.academicLevel} onChange={(val) => setField("academicLevel", val)} className="grid-cols-2 sm:grid-cols-4" />
-        <ChoiceGroup id="academicYear" label="Current Academic Standing" options={ACADEMIC_YEARS} value={formData.academicYear} onChange={(val) => setField("academicYear", val)} className="grid-cols-2 sm:grid-cols-5" />
+        <ChoiceGroup id="academicLevel" label="Degree / Academic Level" required options={ACADEMIC_LEVELS} value={formData.academicLevel} onChange={(val) => setField("academicLevel", val)} className="grid-cols-1 min-[420px]:grid-cols-2 xl:grid-cols-4" />
+        <ChoiceGroup id="academicYear" label="Current Academic Standing" options={ACADEMIC_YEARS} value={formData.academicYear} onChange={(val) => setField("academicYear", val)} className="grid-cols-2 sm:grid-cols-3 xl:grid-cols-5" />
       </FormSection>
 
       <FormSection title="Records" className="grid gap-5 space-y-0 sm:grid-cols-2">
