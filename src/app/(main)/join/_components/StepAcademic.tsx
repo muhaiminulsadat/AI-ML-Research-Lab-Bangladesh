@@ -19,13 +19,13 @@ export default function StepAcademic() {
     <div className="space-y-6">
       <FormSection title="Contact" className="grid gap-5 space-y-0 sm:grid-cols-2">
         <FormField id="name" label="Full Name" required error={errors.name}>
-          <Input id="name" autoComplete="name" className={INPUT_CLASS} value={formData.name} onChange={(e) => setField("name", e.target.value)} placeholder="e.g. Tanvir Ahmed" {...fieldAria("name", errors.name)} />
+          <Input id="name" autoComplete="name" className={INPUT_CLASS} value={formData.name} onChange={(e) => setField("name", e.target.value)} placeholder="Muhaiminul Islam Sadat" {...fieldAria("name", errors.name)} />
         </FormField>
         <FormField id="email" label="Email Address" required error={errors.email}>
-          <Input id="email" type="email" autoComplete="email" className={INPUT_CLASS} value={formData.email} onChange={(e) => setField("email", e.target.value)} placeholder="tanvir@university.ac.bd" {...fieldAria("email", errors.email)} />
+          <Input id="email" type="email" autoComplete="email" className={INPUT_CLASS} value={formData.email} onChange={(e) => setField("email", e.target.value)} placeholder="muhaiminulsadat@gmail.com" {...fieldAria("email", errors.email)} />
         </FormField>
         <FormField id="phone" label="Phone / WhatsApp (BD)" required error={errors.phone} className="sm:col-span-2 sm:max-w-[calc(50%-10px)]">
-          <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" className={`${INPUT_CLASS} tabular-nums`} value={formData.phone} onChange={(e) => setField("phone", e.target.value)} placeholder="017XXXXXXXX or +88017XXXXXXXX" {...fieldAria("phone", errors.phone)} />
+          <Input id="phone" type="tel" inputMode="tel" autoComplete="tel" className={`${INPUT_CLASS} tabular-nums`} value={formData.phone} onChange={(e) => setField("phone", e.target.value)} placeholder="+8801XXXXXXXXX" {...fieldAria("phone", errors.phone)} />
         </FormField>
       </FormSection>
 
@@ -57,7 +57,7 @@ export default function StepAcademic() {
 
       <FormSection title="Records" className="grid gap-5 space-y-0 sm:grid-cols-2">
         <FormField id="studentId" label="Student ID / Roll" optional>
-          <Input id="studentId" className={`${INPUT_CLASS} tabular-nums`} value={formData.studentId} onChange={(e) => setField("studentId", e.target.value)} placeholder="e.g. 1905001" />
+          <Input id="studentId" className={`${INPUT_CLASS} tabular-nums`} value={formData.studentId} onChange={(e) => setField("studentId", e.target.value)} placeholder="2104XXX" />
         </FormField>
         <FormField id="cgpa" label="Current CGPA" optional>
           <Input id="cgpa" inputMode="decimal" className={`${INPUT_CLASS} tabular-nums`} value={formData.cgpa} onChange={(e) => setField("cgpa", e.target.value)} placeholder="e.g. 3.75 / 4.00" />
