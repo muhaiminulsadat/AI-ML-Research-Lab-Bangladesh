@@ -1,134 +1,85 @@
-import { useRecruitmentFormStore } from "@/stores/recruitmentForm.store";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
 import { ExternalLink } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { useRecruitmentFormStore } from "@/stores/recruitmentForm.store";
 import {
   DIVISION_LABELS,
   WEEKLY_HOURS_LABELS,
   ACADEMIC_LEVEL_LABELS,
+  EXPERIENCE_LEVELS,
 } from "@/constants/recruitment";
+import ReviewSection, { ReviewItem } from "./ReviewSection";
+
+function ReviewLink({ href }: { href: string }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className="inline-flex max-w-full items-center gap-1.5 text-primary underline-offset-4 hover:underline"
+    >
+      <span className="truncate">{href.replace(/^https?:\/\//, "")}</span>
+      <ExternalLink aria-hidden className="size-3.5 shrink-0" />
+    </a>
+  );
+}
 
 export default function StepReview() {
-  const { formData } = useRecruitmentFormStore();
+  const { formData, goToStep } = useRecruitmentFormStore();
+  const experienceLabel =
+    EXPERIENCE_LEVELS.find((lvl) => lvl.value === formData.experienceLevel)?.label ??
+    formData.experienceLevel;
+  const links = [
+    { label: "GitHub", href: formData.github },
+    { label: "LinkedIn", href: formData.linkedin },
+    { label: "Website / Scholar", href: formData.portfolio },
+  ].filter((link) => link.href);
 
   return (
-    <div className="space-y-4">
-      <Card className="border-border/60 bg-card/60">
-        <CardContent className="p-4 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Academic Information
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
-            <div>
-              <span className="text-muted-foreground text-xs">Name:</span>
-              <p className="font-medium">{formData.name}</p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Email:</span>
-              <p className="font-medium">{formData.email}</p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">University:</span>
-              <p className="font-medium">{formData.institution}</p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Department:</span>
-              <p className="font-medium">{formData.department}</p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Degree:</span>
-              <p className="font-medium">
-                {ACADEMIC_LEVEL_LABELS[formData.academicLevel] || formData.academicLevel}
-              </p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Standing:</span>
-              <p className="font-medium">{formData.academicYear || "—"}</p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Graduation / Session:</span>
-              <p className="font-medium">{formData.expectedGraduation}</p>
-            </div>
-            {formData.studentId && (
-              <div>
-                <span className="text-muted-foreground text-xs">Student ID:</span>
-                <p className="font-medium">{formData.studentId}</p>
-              </div>
-            )}
-            {formData.cgpa && (
-              <div>
-                <span className="text-muted-foreground text-xs">CGPA:</span>
-                <p className="font-medium">{formData.cgpa}</p>
-              </div>
-            )}
-          </div>
-        </CardContent>
-      </Card>
+    <div className="space-y-6">
+      <ReviewSection title="Academic" onEdit={() => goToStep(1)}>
+        <ReviewItem label="Name">{formData.name}</ReviewItem>
+        <ReviewItem label="Email">{formData.email}</ReviewItem>
+        <ReviewItem label="Phone"><span className="tabular-nums">{formData.phone}</span></ReviewItem>
+        <ReviewItem label="University">{formData.institution}</ReviewItem>
+        <ReviewItem label="Department">{formData.department}</ReviewItem>
+        <ReviewItem label="Degree">{ACADEMIC_LEVEL_LABELS[formData.academicLevel] || formData.academicLevel}</ReviewItem>
+        <ReviewItem label="Standing">{formData.academicYear}</ReviewItem>
+        <ReviewItem label="Graduation / Session"><span className="tabular-nums">{formData.expectedGraduation}</span></ReviewItem>
+        {formData.studentId && <ReviewItem label="Student ID"><span className="tabular-nums">{formData.studentId}</span></ReviewItem>}
+        {formData.cgpa && <ReviewItem label="CGPA"><span className="tabular-nums">{formData.cgpa}</span></ReviewItem>}
+      </ReviewSection>
 
-      <Card className="border-border/60 bg-card/60">
-        <CardContent className="p-4 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Track & Commitment
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-sm">
-            <div>
-              <span className="text-muted-foreground text-xs">Division:</span>
-              <p className="font-medium">
-                {DIVISION_LABELS[formData.division] || formData.division}
-              </p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Experience:</span>
-              <p className="font-medium capitalize">{formData.experienceLevel}</p>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Commitment:</span>
-              <p className="font-medium">
-                {WEEKLY_HOURS_LABELS[formData.weeklyHours] || formData.weeklyHours}
-              </p>
-            </div>
-          </div>
-          {formData.researchInterests.length > 0 && (
-            <div className="space-y-1.5 pt-2 border-t border-border/40">
-              <span className="text-muted-foreground text-xs">Interests:</span>
-              <div className="flex flex-wrap gap-1.5">
-                {formData.researchInterests.map((interest) => (
-                  <Badge key={interest} variant="secondary" className="text-xs">
-                    {interest}
-                  </Badge>
-                ))}
-              </div>
-            </div>
-          )}
-        </CardContent>
-      </Card>
+      <ReviewSection title="Track" onEdit={() => goToStep(2)}>
+        <ReviewItem label="Division">{DIVISION_LABELS[formData.division] || formData.division}</ReviewItem>
+        <ReviewItem label="Experience">{experienceLabel}</ReviewItem>
+        <ReviewItem label="Commitment">{WEEKLY_HOURS_LABELS[formData.weeklyHours] || formData.weeklyHours}</ReviewItem>
+        {formData.researchInterests.length > 0 && (
+          <ReviewItem label="Interests" className="sm:col-span-2">
+            <span className="flex flex-wrap gap-1.5 pt-0.5">
+              {formData.researchInterests.map((interest) => (
+                <Badge key={interest} variant="secondary" className="text-xs font-medium">
+                  {interest}
+                </Badge>
+              ))}
+            </span>
+          </ReviewItem>
+        )}
+      </ReviewSection>
 
-      <Card className="border-border/60 bg-card/60">
-        <CardContent className="p-4 space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Resume & Motivation
-          </h3>
-          <div className="space-y-2 text-sm">
-            <div className="flex items-center gap-2">
-              <span className="text-muted-foreground text-xs">Resume:</span>
-              <a
-                href={formData.cvLink}
-                target="_blank"
-                rel="noreferrer"
-                className="text-primary inline-flex items-center gap-1 text-xs hover:underline"
-              >
-                View Document <ExternalLink className="w-3 h-3" />
-              </a>
-            </div>
-            <div>
-              <span className="text-muted-foreground text-xs">Statement:</span>
-              <p className="text-xs text-foreground/90 mt-1 whitespace-pre-wrap rounded-md bg-muted/40 p-2.5">
-                {formData.statementOfPurpose}
-              </p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <ReviewSection title="Profile" onEdit={() => goToStep(3)}>
+        <ReviewItem label="Resume" className="sm:col-span-2"><ReviewLink href={formData.cvLink} /></ReviewItem>
+        {links.map((link) => (
+          <ReviewItem key={link.label} label={link.label}><ReviewLink href={link.href} /></ReviewItem>
+        ))}
+        <ReviewItem label="Statement of Purpose" className="sm:col-span-2">
+          <span className="block whitespace-pre-wrap font-normal leading-relaxed text-foreground/90">{formData.statementOfPurpose}</span>
+        </ReviewItem>
+        {formData.priorExperience && (
+          <ReviewItem label="Prior Projects or Publications" className="sm:col-span-2">
+            <span className="block whitespace-pre-wrap font-normal leading-relaxed text-foreground/90">{formData.priorExperience}</span>
+          </ReviewItem>
+        )}
+      </ReviewSection>
     </div>
   );
 }

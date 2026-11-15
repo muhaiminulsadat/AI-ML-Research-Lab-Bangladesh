@@ -74,6 +74,8 @@ interface RecruitmentFormStore {
   resetForm: () => void;
 }
 
+export const STATEMENT_MIN_LENGTH = 20;
+
 const isValidUrl = (url: string) => {
   try {
     const parsed = new URL(url);
@@ -150,10 +152,9 @@ export const useRecruitmentFormStore = create<RecruitmentFormStore>(
         }
         if (
           !formData.statementOfPurpose.trim() ||
-          formData.statementOfPurpose.trim().length < 20
+          formData.statementOfPurpose.trim().length < STATEMENT_MIN_LENGTH
         ) {
-          newErrors.statementOfPurpose =
-            "Statement must be at least 20 characters.";
+          newErrors.statementOfPurpose = `Statement must be at least ${STATEMENT_MIN_LENGTH} characters.`;
         }
       }
 

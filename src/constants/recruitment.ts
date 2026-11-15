@@ -123,6 +123,18 @@ export const BD_UNIVERSITIES = [
   "Rajshahi University (RU)",
   "University of Chittagong (CU)",
   "Bangladesh University of Professionals (BUP)",
+  "Jagannath University (JnU)",
+  "Khulna University (KU)",
+  "Bangladesh Agricultural University (BAU)",
+  "Sher-e-Bangla Agricultural University (SAU)",
+  "Bangabandhu Sheikh Mujibur Rahman Agricultural University (BSMRAU)",
+  "Sylhet Agricultural University (SAU-Sylhet)",
+  "Hajee Mohammad Danesh Science and Technology University (HSTU)",
+  "Mawlana Bhashani Science and Technology University (MBSTU)",
+  "Noakhali Science and Technology University (NSTU)",
+  "Jashore University of Science and Technology (JUST)",
+  "Patuakhali Science and Technology University (PSTU)",
+  "Dhaka University of Engineering & Technology (DUET)",
 ] as const;
 
 export const BD_DEPARTMENTS = [
@@ -132,5 +144,12 @@ export const BD_DEPARTMENTS = [
   "Data Science & Artificial Intelligence",
   "Information and Communication Technology (ICT)",
   "Biomedical Engineering (BME)",
-  "Mathematics & Statistics",
+  "Mathematics",
+  "Statistics",
+  "Physics",
+  "Medicine (MBBS)",
+  "Bachelor of Business Administration (BBA)",
+  "Industrial and Production Engineering (IPE)",
+  "Mechanical Engineering (ME)",
+  "Civil Engineering (CE)",
 ] as const;

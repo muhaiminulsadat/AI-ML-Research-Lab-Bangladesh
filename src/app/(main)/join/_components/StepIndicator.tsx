@@ -1,63 +1,77 @@
 import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { JOIN_STEPS } from "./joinSteps";
 
 interface StepIndicatorProps {
   currentStep: number;
+  isComplete?: boolean;
   onStepClick?: (step: number) => void;
 }
 
-const steps = [
-  { id: 1, label: "Academic" },
-  { id: 2, label: "Track" },
-  { id: 3, label: "Profile" },
-  { id: 4, label: "Review" },
-];
-
 export default function StepIndicator({
   currentStep,
+  isComplete = false,
   onStepClick,
 }: StepIndicatorProps) {
   return (
-    <div className="w-full max-w-xl mx-auto py-2">
-      <div className="grid grid-cols-4 gap-2">
-        {steps.map((step) => {
-          const isDone = currentStep > step.id;
-          const isCurrent = currentStep === step.id;
-          const isClickable = Boolean(onStepClick && isDone);
+    <nav aria-label="Application steps">
+      <ol className="space-y-1">
+        {JOIN_STEPS.map((step, index) => {
+          const isDone = isComplete || currentStep > step.id;
+          const isCurrent = !isComplete && currentStep === step.id;
+          const isClickable = Boolean(onStepClick && isDone && !isComplete);
+          const isLast = index === JOIN_STEPS.length - 1;
+          const Icon = step.icon;
 
           return (
-            <button
-              key={step.id}
-              type="button"
-              disabled={!isClickable}
-              onClick={() => isClickable && onStepClick?.(step.id)}
-              className={cn(
-                "flex flex-col items-center gap-2 p-1 rounded-lg transition-all text-center",
-                isClickable && "cursor-pointer hover:opacity-80 active:scale-[0.97]"
+            <li key={step.id} className="relative">
+              {!isLast && (
+                <span
+                  aria-hidden
+                  className={cn(
+                    "absolute left-[21.5px] top-[42px] h-[calc(100%-36px)] w-px transition-colors duration-300",
+                    isDone ? "bg-primary/60" : "bg-border",
+                  )}
+                />
               )}
-            >
-              <div
+              <button
+                type="button"
+                disabled={!isClickable}
+                aria-current={isCurrent ? "step" : undefined}
+                onClick={() => isClickable && onStepClick?.(step.id)}
                 className={cn(
-                  "h-8 w-8 rounded-full flex items-center justify-center text-xs font-semibold border transition-all duration-200",
-                  isDone && "bg-primary border-primary text-primary-foreground",
-                  isCurrent && "border-primary bg-primary/10 text-primary font-bold ring-2 ring-primary/20",
-                  !isDone && !isCurrent && "border-border/60 bg-muted/40 text-muted-foreground"
+                  "flex w-full items-center gap-3.5 rounded-lg p-1.5 pr-3 text-left transition-[background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                  isClickable && "cursor-pointer hover:bg-muted/60 active:scale-[0.97]",
                 )}
               >
-                {isDone ? <Check className="w-4 h-4" /> : step.id}
-              </div>
-              <span
-                className={cn(
-                  "text-xs font-medium",
-                  isCurrent ? "text-foreground font-semibold" : "text-muted-foreground"
-                )}
-              >
-                {step.label}
-              </span>
-            </button>
+                <span
+                  className={cn(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums transition-colors duration-200",
+                    isDone && "border-primary bg-primary text-primary-foreground",
+                    isCurrent && "border-primary bg-primary/10 text-primary",
+                    !isDone && !isCurrent && "border-border bg-background text-muted-foreground",
+                  )}
+                >
+                  {isDone ? <Check aria-hidden className="size-4" /> : <Icon aria-hidden className="size-4" />}
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-medium tabular-nums text-muted-foreground">
+                    Step {step.id}
+                  </span>
+                  <span
+                    className={cn(
+                      "block text-sm font-semibold",
+                      isCurrent || isDone ? "text-foreground" : "text-muted-foreground",
+                    )}
+                  >
+                    {step.label}
+                  </span>
+                </span>
+              </button>
+            </li>
           );
         })}
-      </div>
-    </div>
+      </ol>
+    </nav>
   );
 }

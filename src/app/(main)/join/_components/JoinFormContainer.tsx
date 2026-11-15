@@ -1,34 +1,41 @@
 "use client";
 
+import { useEffect, useRef, type FormEvent, type ReactNode } from "react";
+import toast from "react-hot-toast";
 import { useRecruitmentFormStore } from "@/stores/recruitmentForm.store";
 import { submitRecruitmentApplication } from "@/actions/recruitment.action";
 import StepIndicator from "./StepIndicator";
+import StepProgress from "./StepProgress";
 import StepAcademic from "./StepAcademic";
 import StepTrack from "./StepTrack";
 import StepProfile from "./StepProfile";
 import StepReview from "./StepReview";
+import StepNav from "./StepNav";
 import SuccessView from "./SuccessView";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ArrowLeft, ArrowRight, Loader2, Send } from "lucide-react";
-import toast from "react-hot-toast";
+import { JOIN_STEPS } from "./joinSteps";
 
-export default function JoinFormContainer() {
-  const {
-    currentStep,
-    formData,
-    isSubmitting,
-    isSubmitted,
-    nextStep,
-    prevStep,
-    goToStep,
-    setSubmitting,
-    setSubmitted,
-  } = useRecruitmentFormStore();
+const STEP_VIEWS: Record<number, () => ReactNode> = {
+  1: () => <StepAcademic />,
+  2: () => <StepTrack />,
+  3: () => <StepProfile />,
+  4: () => <StepReview />,
+};
 
-  if (isSubmitted) {
-    return <SuccessView />;
-  }
+const PANEL_CLASS = "overflow-hidden rounded-2xl border border-border bg-card";
+
+export default function JoinFormContainer({ children }: { children?: ReactNode }) {
+  const { currentStep, formData, isSubmitting, isSubmitted, nextStep, prevStep, goToStep, setSubmitting, setSubmitted } =
+    useRecruitmentFormStore();
+  const panelRef = useRef<HTMLDivElement>(null);
+  const totalSteps = JOIN_STEPS.length;
+  const step = JOIN_STEPS.find((s) => s.id === currentStep) ?? JOIN_STEPS[0];
+
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (panel && panel.getBoundingClientRect().top < 0) {
+      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [currentStep, isSubmitted]);
 
   const handleSubmit = async () => {
     setSubmitting(true);
@@ -44,70 +51,56 @@ export default function JoinFormContainer() {
     setSubmitted(result.data?.id || null);
   };
 
+  const handleFormSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+    if (currentStep === totalSteps) {
+      void handleSubmit();
+      return;
+    }
+    if (nextStep()) return;
+    const { errors } = useRecruitmentFormStore.getState();
+    const firstInvalid = Object.keys(errors).find((key) => errors[key]);
+    if (firstInvalid) document.getElementById(firstInvalid)?.focus();
+  };
+
   return (
-    <div className="space-y-6 max-w-2xl mx-auto">
-      <StepIndicator currentStep={currentStep} onStepClick={goToStep} />
+    <div className="grid gap-10 lg:grid-cols-[minmax(0,300px)_minmax(0,1fr)] lg:gap-16">
+      <aside className="space-y-10 lg:sticky lg:top-28 lg:self-start">
+        {children}
+        <div className="hidden lg:block">
+          <StepIndicator currentStep={currentStep} isComplete={isSubmitted} onStepClick={goToStep} />
+        </div>
+      </aside>
 
-      <Card className="border-border/60 bg-card shadow-sm">
-        <CardContent className="p-6 sm:p-8 space-y-6">
-          {currentStep === 1 && <StepAcademic />}
-          {currentStep === 2 && <StepTrack />}
-          {currentStep === 3 && <StepProfile />}
-          {currentStep === 4 && <StepReview />}
-
-          <div className="flex items-center justify-between pt-4 border-t border-border/40">
-            {currentStep > 1 ? (
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={prevStep}
-                disabled={isSubmitting}
-                className="gap-1.5 text-xs active:scale-[0.97] transition-transform"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                Back
-              </Button>
-            ) : (
-              <div />
-            )}
-
-            {currentStep < 4 ? (
-              <Button
-                type="button"
-                variant="default"
-                size="sm"
-                onClick={nextStep}
-                className="gap-1.5 text-xs active:scale-[0.97] transition-transform"
-              >
-                Continue
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Button>
-            ) : (
-              <Button
-                type="button"
-                variant="default"
-                size="sm"
-                onClick={handleSubmit}
-                disabled={isSubmitting}
-                className="gap-1.5 text-xs active:scale-[0.97] transition-transform"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    Submitting...
-                  </>
-                ) : (
-                  <>
-                    Submit Application
-                    <Send className="w-3.5 h-3.5" />
-                  </>
-                )}
-              </Button>
-            )}
+      <div ref={panelRef} className="min-w-0 scroll-mt-28 space-y-5">
+        {isSubmitted ? (
+          <div className={PANEL_CLASS}>
+            <SuccessView />
           </div>
-        </CardContent>
-      </Card>
+        ) : (
+          <>
+            <div className="lg:hidden">
+              <StepProgress currentStep={currentStep} />
+            </div>
+            <form noValidate onSubmit={handleFormSubmit} className={PANEL_CLASS}>
+              <header className="border-b border-border px-6 py-5 sm:px-8">
+                <p aria-live="polite" className="text-xs font-medium tabular-nums text-muted-foreground">
+                  Step {step.id} of {totalSteps}
+                </p>
+                <h2 className="mt-1 text-xl font-semibold tracking-[-0.02em] text-foreground">{step.title}</h2>
+              </header>
+              <div
+                key={currentStep}
+                className="px-6 py-7 animate-in fade-in-0 slide-in-from-bottom-2 duration-300 ease-out motion-reduce:animate-none sm:px-8"
+              >
+                {STEP_VIEWS[currentStep]?.()}
+              </div>
+              <StepNav currentStep={currentStep} totalSteps={totalSteps} isSubmitting={isSubmitting} onBack={prevStep} />
+            </form>
+          </>
+        )}
+      </div>
     </div>
   );
 }
