@@ -36,6 +36,8 @@ const applicationSchema = z.object({
 
 export type RecruitmentInput = z.infer<typeof applicationSchema>;
 
+type ActionResult<T> = { success: boolean; message: string; data?: T };
+
 export async function submitRecruitmentApplication(rawInput: unknown) {
   try {
     const { user } = await getCurrentUser();
@@ -194,7 +196,7 @@ export async function adminUpdateApplicationStatus(
   applicationId: string,
   status: RecruitmentStatus,
   reviewerNotes?: string
-) {
+): Promise<ActionResult<{ _id: string; status: RecruitmentStatus }>> {
   try {
     const auth = await requireAdmin();
     if (!auth.authorized) {
@@ -244,7 +246,7 @@ export async function adminUpdateApplicationStatus(
 export async function adminAcceptAndCreateMember(
   applicationId: string,
   role: "member" | "advisor" | "core_panel" = "member"
-) {
+): Promise<ActionResult<{ memberId: string; createdNewUser: boolean }>> {
   try {
     const auth = await requireAdmin();
     if (!auth.authorized) {
