@@ -20,12 +20,16 @@ import { useRouter } from "next/navigation";
 import FormField from "@/components/auth/FormField";
 import GoogleSignInButton from "@/components/auth/GoogleSignInButton";
 import OrDivider from "@/components/auth/OrDivider";
+import { getSafeRedirect } from "@/lib/safeRedirect";
 
 export default function LoginPage() {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({ email: "", password: "" });
+  const [redirectTo] = useState(() =>
+    getSafeRedirect(typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("callbackUrl")),
+  );
 
   const handleChange = (e: ChangeEvent<HTMLInputElement>) => {
     setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -42,7 +46,7 @@ export default function LoginPage() {
         onSuccess: () => {
           toast.success("Welcome back!");
           setLoading(false);
-          router.push("/dashboard");
+          router.push(redirectTo);
         },
         onError: (ctx) => {
           toast.error(ctx.error.message || "Something went wrong.");
@@ -132,7 +136,7 @@ export default function LoginPage() {
 
           <div className="mt-4 space-y-4">
             <OrDivider />
-            <GoogleSignInButton callbackURL="/dashboard" disabled={loading} />
+            <GoogleSignInButton callbackURL={redirectTo} disabled={loading} />
           </div>
 
           <div className="mt-4 text-center text-sm">

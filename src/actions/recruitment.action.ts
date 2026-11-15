@@ -2,6 +2,7 @@
 
 import connectDB from "@/lib/db";
 import { requireAdmin } from "@/lib/utility";
+import { getCurrentUser } from "@/lib/auth";
 import { RecruitmentApplication } from "@/models/recruitmentApplication.model";
 import { User } from "@/models/user.model";
 import { Counter } from "@/models/counter.model";
@@ -37,6 +38,11 @@ export type RecruitmentInput = z.infer<typeof applicationSchema>;
 
 export async function submitRecruitmentApplication(rawInput: unknown) {
   try {
+    const { user } = await getCurrentUser();
+    if (!user) {
+      return { success: false, message: "Please log in to apply." };
+    }
+
     const parseResult = applicationSchema.safeParse(rawInput);
     if (!parseResult.success) {
       return {

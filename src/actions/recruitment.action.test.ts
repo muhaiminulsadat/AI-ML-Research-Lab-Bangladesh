@@ -18,6 +18,7 @@ const {
   mockUserCreate,
   mockRevalidatePath,
   mockCounterFindOneAndUpdate,
+  mockGetCurrentUser,
 } = vi.hoisted(() => ({
   mockRequireAdmin: vi.fn(),
   mockApplicationFindOne: vi.fn(),
@@ -30,6 +31,7 @@ const {
   mockUserCreate: vi.fn(),
   mockRevalidatePath: vi.fn(),
   mockCounterFindOneAndUpdate: vi.fn(),
+  mockGetCurrentUser: vi.fn(),
 }));
 
 vi.mock("@/lib/db", () => ({
@@ -38,6 +40,10 @@ vi.mock("@/lib/db", () => ({
 
 vi.mock("next/cache", () => ({
   revalidatePath: (path: string) => mockRevalidatePath(path),
+}));
+
+vi.mock("@/lib/auth", () => ({
+  getCurrentUser: () => mockGetCurrentUser(),
 }));
 
 vi.mock("@/lib/utility", () => ({
@@ -71,6 +77,7 @@ vi.mock("@/models/user.model", () => ({
 describe("recruitment.action", () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockGetCurrentUser.mockResolvedValue({ user: { id: "user_1", email: "ayesha@example.com" } });
   });
 
   const validPayload = {
@@ -95,6 +102,16 @@ describe("recruitment.action", () => {
     statementOfPurpose: "Passionate about applying generative models to biomedical imaging.",
     priorExperience: "Published a workshop paper on segmentation.",
   };
+
+  it("rejects submission when the user is not logged in", async () => {
+    mockGetCurrentUser.mockResolvedValueOnce({ user: null });
+
+    const res = await submitRecruitmentApplication(validPayload);
+    expect(res.success).toBe(false);
+    expect(res.message).toBe("Please log in to apply.");
+    expect(mockApplicationFindOne).not.toHaveBeenCalled();
+    expect(mockApplicationCreate).not.toHaveBeenCalled();
+  });
 
   it("fails submission when required fields are invalid or missing", async () => {
     const res = await submitRecruitmentApplication({
