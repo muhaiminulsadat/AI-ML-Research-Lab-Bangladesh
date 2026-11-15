@@ -10,13 +10,13 @@ export default function RecruitmentHero() {
           <span aria-hidden className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/60 motion-reduce:animate-none" />
           <span aria-hidden className="relative inline-flex size-2 rounded-full bg-emerald-400" />
         </span>
-        Member Intake Open
+        Member Recruitment Open
       </p>
       <h1 className="relative text-balance text-3xl font-bold leading-[1.1] tracking-[-0.03em] text-foreground sm:text-[2.75rem] lg:text-3xl">
         Join AI & ML Research Lab <span className="text-primary">Bangladesh</span>
       </h1>
       <p className="relative max-w-md text-pretty text-[15px] leading-relaxed text-muted-foreground lg:text-sm">
-        Intake open for undergraduate & graduate researchers, engineers, and coordinators across Bangladeshi universities.
+        Recruitment open for undergraduate & graduate researchers, engineers, and coordinators across Bangladeshi universities.
       </p>
     </div>
   );

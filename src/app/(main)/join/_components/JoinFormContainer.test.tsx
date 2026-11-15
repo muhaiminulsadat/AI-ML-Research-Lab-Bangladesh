@@ -104,7 +104,7 @@ describe("JoinFormContainer", () => {
     useRecruitmentFormStore.setState({ currentStep: 4 });
     render(<JoinFormContainer />);
     fireEvent.click(screen.getByRole("button", { name: /Submit Application/i }));
-    await waitFor(() => expect(screen.getByText(/Application Received/i)).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("heading", { name: /Thanks,|Application received/i })).toBeInTheDocument());
     expect(submitRecruitmentApplication).toHaveBeenCalledTimes(1);
     expect(screen.getByText("app-test-id")).toBeInTheDocument();
   });
