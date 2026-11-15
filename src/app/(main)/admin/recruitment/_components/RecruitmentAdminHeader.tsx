@@ -13,7 +13,7 @@ export default function RecruitmentAdminHeader() {
             className="border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-[11px] font-semibold gap-1.5 py-0.5 px-2.5"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Active Intake
+            Active Recruitment
           </Badge>
         </div>
         <p className="text-xs text-zinc-400">
