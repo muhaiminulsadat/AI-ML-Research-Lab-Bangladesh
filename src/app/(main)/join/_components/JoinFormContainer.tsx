@@ -66,8 +66,11 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-10">
-      <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start lg:rounded-2xl lg:border lg:border-border lg:bg-card lg:p-7">
+      <aside className="relative space-y-7 overflow-hidden rounded-2xl border border-border bg-card p-5 sm:p-7 lg:sticky lg:top-28 lg:self-start">
         {children}
+        <div className="border-t border-border pt-5 lg:hidden">
+          <StepProgress currentStep={currentStep} isComplete={isSubmitted} onStepClick={goToStep} />
+        </div>
         <div className="hidden border-t border-border pt-6 lg:block">
           <StepIndicator currentStep={currentStep} isComplete={isSubmitted} onStepClick={goToStep} />
         </div>
@@ -80,9 +83,6 @@ export default function JoinFormContainer({ children }: { children?: ReactNode }
           </div>
         ) : (
           <>
-            <div className="lg:hidden">
-              <StepProgress currentStep={currentStep} />
-            </div>
             <form noValidate onSubmit={handleFormSubmit} className={PANEL_CLASS}>
               <header className="border-b border-border px-4 py-4 sm:px-8 sm:py-5">
                 <p aria-live="polite" className="text-xs font-medium tabular-nums text-muted-foreground">
