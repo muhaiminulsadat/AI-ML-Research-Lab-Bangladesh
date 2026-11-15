@@ -86,7 +86,7 @@ export default function ApplicantMetadataTable({
 
   return (
     <div className="rounded-lg border border-white/[0.08] bg-[#0c0d16] overflow-hidden shadow-xs">
-      <div className="px-4 py-2.5 bg-gradient-to-r from-indigo-500/[0.08] via-transparent to-transparent border-b border-white/[0.06] flex items-center justify-between">
+      <div className="px-4 py-2.5 bg-indigo-500/[0.05] border-b border-white/[0.06] flex items-center justify-between">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
           Candidate Profile & Credentials
         </span>
@@ -96,15 +96,15 @@ export default function ApplicantMetadataTable({
         {rows.map((row, idx) => (
           <div
             key={idx}
-            className="flex items-center justify-between py-2.5 text-xs gap-4"
+            className="flex flex-col gap-1 py-3 text-xs sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:py-2.5"
           >
-            <span className="text-zinc-400 shrink-0">{row.label}</span>
+            <span className="shrink-0 text-[11px] text-zinc-500 sm:text-xs sm:text-zinc-400">{row.label}</span>
             <div
-              className={`text-right ${
+              className={`${
                 row.highlight
                   ? "text-white font-semibold"
                   : "text-zinc-200 font-medium"
-              } max-w-[65%] truncate`}
+              } text-sm leading-snug break-words sm:max-w-[65%] sm:truncate sm:text-right sm:text-xs`}
             >
               {row.value}
             </div>

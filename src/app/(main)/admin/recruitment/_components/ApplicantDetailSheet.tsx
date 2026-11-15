@@ -29,12 +29,12 @@ export default function ApplicantDetailSheet({
       >
         <ApplicantIdentityHeader application={application} />
 
-        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
           <ApplicantMetadataTable application={application} />
           <ApplicantStatementCard application={application} />
         </div>
 
-        <div className="border-t border-white/[0.08] bg-[#0c0d14]/95 backdrop-blur-md px-6 py-4">
+        <div className="border-t border-white/[0.08] bg-[#0c0d14] px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_24px_-12px_rgb(0_0_0/0.8)] sm:px-6 sm:py-4">
           <ApplicantReviewActions
             application={application}
             onUpdated={onUpdated}

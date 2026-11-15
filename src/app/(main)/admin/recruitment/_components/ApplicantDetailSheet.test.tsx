@@ -82,8 +82,55 @@ describe("ApplicantDetailSheet", () => {
     expect(screen.getByText("Muhaiminul Sadat")).toBeInTheDocument();
     expect(screen.getByText("sadat078466@gmail.com")).toBeInTheDocument();
     expect(screen.getByText("+8801998761247")).toBeInTheDocument();
-    expect(screen.getByText("Pending")).toBeInTheDocument();
+    expect(screen.getAllByText("Pending")).toHaveLength(2);
     expect(screen.getAllByText("ICT & Engineering").length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("offers one-tap contact actions and copy buttons", () => {
+    render(
+      <ApplicantDetailSheet
+        application={mockApplication}
+        isOpen={true}
+        onClose={mockOnClose}
+        onUpdated={mockOnUpdated}
+      />
+    );
+
+    expect(screen.getByRole("link", { name: "Send email" })).toHaveAttribute("href", "mailto:sadat078466@gmail.com");
+    expect(screen.getByRole("link", { name: "Call" })).toHaveAttribute("href", "tel:+8801998761247");
+    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", "https://wa.me/8801998761247");
+
+    fireEvent.click(screen.getByRole("button", { name: "Copy email" }));
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith("sadat078466@gmail.com");
+  });
+
+  it("hides phone actions when no phone is given", () => {
+    render(
+      <ApplicantDetailSheet
+        application={{ ...mockApplication, phone: "" }}
+        isOpen={true}
+        onClose={mockOnClose}
+        onUpdated={mockOnUpdated}
+      />
+    );
+
+    expect(screen.queryByRole("link", { name: "Call" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "WhatsApp" })).not.toBeInTheDocument();
+  });
+
+  it("collapses reviewer notes when empty and opens them on demand", () => {
+    render(
+      <ApplicantDetailSheet
+        application={{ ...mockApplication, reviewerNotes: "" }}
+        isOpen={true}
+        onClose={mockOnClose}
+        onUpdated={mockOnUpdated}
+      />
+    );
+
+    expect(screen.queryByLabelText("Reviewer Notes")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Notes/i }));
+    expect(screen.getByLabelText("Reviewer Notes")).toBeInTheDocument();
   });
 
   it("renders academic background and track profile", () => {

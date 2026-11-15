@@ -1,50 +1,24 @@
 "use client";
 
 import { useState } from "react";
-import { Badge } from "@/components/ui/badge";
 import { SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import {
-  STATUS_LABELS,
-  DIVISION_LABELS,
-  RecruitmentStatus,
-} from "@/constants/recruitment";
-import { Copy, Check, ExternalLink } from "lucide-react";
+import { STATUS_LABELS, DIVISION_LABELS, RecruitmentStatus } from "@/constants/recruitment";
+import { CalendarDays, ExternalLink, FileText, Hash, Mail, MessageCircle, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import toast from "react-hot-toast";
+import ApplicantContactRow from "./ApplicantContactRow";
 
 interface ApplicantIdentityHeaderProps {
   application: any;
 }
 
-const STATUS_VARIANTS: Record<
-  RecruitmentStatus,
-  { dot: string; className: string; label: string }
-> = {
-  pending: {
-    dot: "bg-amber-400 animate-pulse",
-    className: "border-amber-500/30 bg-amber-500/10 text-amber-300",
-    label: STATUS_LABELS.pending,
-  },
-  under_review: {
-    dot: "bg-sky-400 animate-pulse",
-    className: "border-sky-500/30 bg-sky-500/10 text-sky-300",
-    label: STATUS_LABELS.under_review,
-  },
-  shortlisted: {
-    dot: "bg-indigo-400",
-    className: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300",
-    label: STATUS_LABELS.shortlisted,
-  },
-  accepted: {
-    dot: "bg-emerald-400",
-    className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300",
-    label: STATUS_LABELS.accepted,
-  },
-  rejected: {
-    dot: "bg-rose-500",
-    className: "border-rose-500/30 bg-rose-500/10 text-rose-300",
-    label: STATUS_LABELS.rejected,
-  },
+const STATUS_VARIANTS: Record<RecruitmentStatus, { dot: string; className: string; label: string }> = {
+  pending: { dot: "bg-amber-400 animate-pulse", className: "border-amber-500/30 bg-amber-500/10 text-amber-300", label: STATUS_LABELS.pending },
+  under_review: { dot: "bg-sky-400 animate-pulse", className: "border-sky-500/30 bg-sky-500/10 text-sky-300", label: STATUS_LABELS.under_review },
+  shortlisted: { dot: "bg-indigo-400", className: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300", label: STATUS_LABELS.shortlisted },
+  accepted: { dot: "bg-emerald-400", className: "border-emerald-500/30 bg-emerald-500/10 text-emerald-300", label: STATUS_LABELS.accepted },
+  rejected: { dot: "bg-rose-500", className: "border-rose-500/30 bg-rose-500/10 text-rose-300", label: STATUS_LABELS.rejected },
 };
 
 const DIVISION_STYLES: Record<string, string> = {
@@ -53,9 +27,18 @@ const DIVISION_STYLES: Record<string, string> = {
   operations_admin: "border-amber-500/30 bg-amber-500/10 text-amber-300",
 };
 
-export default function ApplicantIdentityHeader({
-  application,
-}: ApplicantIdentityHeaderProps) {
+const LINK_CHIPS = [
+  { key: "github", label: "GitHub", className: "border-white/10 bg-white/[0.03] text-zinc-300 hover:bg-white/[0.08]" },
+  { key: "linkedin", label: "LinkedIn", className: "border-sky-500/30 bg-sky-500/10 text-sky-300 hover:bg-sky-500/20" },
+  { key: "portfolio", label: "Portfolio", className: "border-indigo-500/30 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20" },
+] as const;
+
+export function toWhatsAppNumber(phone: string) {
+  const digits = phone.replace(/\D/g, "");
+  return digits.startsWith("0") ? `88${digits}` : digits;
+}
+
+export default function ApplicantIdentityHeader({ application }: ApplicantIdentityHeaderProps) {
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   const copyToClipboard = (text: string, label: string) => {
@@ -65,178 +48,97 @@ export default function ApplicantIdentityHeader({
     setTimeout(() => setCopiedField(null), 1500);
   };
 
-  const statusConfig =
-    STATUS_VARIANTS[application.status as RecruitmentStatus] ||
-    STATUS_VARIANTS.pending;
-
-  const divisionStyle =
-    DIVISION_STYLES[application.division] ||
-    "border-white/10 bg-white/[0.03] text-zinc-300";
-
+  const statusConfig = STATUS_VARIANTS[application.status as RecruitmentStatus] || STATUS_VARIANTS.pending;
+  const divisionStyle = DIVISION_STYLES[application.division] || "border-white/10 bg-white/[0.03] text-zinc-300";
   const initials = application.name
-    ? application.name
-        .split(" ")
-        .slice(0, 2)
-        .map((n: string) => n[0])
-        .join("")
-        .toUpperCase()
+    ? application.name.trim().split(/\s+/).slice(0, 2).map((n: string) => n[0]).join("").toUpperCase()
     : "AP";
-
   const formattedDate = application.createdAt
-    ? new Date(application.createdAt).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      })
+    ? new Date(application.createdAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
     : null;
+  const links = LINK_CHIPS.filter((chip) => application[chip.key]);
 
   return (
-    <div className="border-b border-white/[0.08] bg-[#0b0d15] px-6 py-5 pr-14 space-y-4">
-      <SheetHeader className="p-0 space-y-3 text-left">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-3.5">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-indigo-500/30 bg-gradient-to-br from-indigo-500/20 via-sky-500/10 to-transparent font-mono text-sm font-bold text-indigo-200 shadow-sm">
-              {initials}
-            </div>
-
-            <div className="space-y-1">
-              <div className="flex items-center gap-2 flex-wrap">
-                <SheetTitle className="text-lg font-bold tracking-tight text-white">
-                  {application.name}
-                </SheetTitle>
-                <Badge
-                  variant="outline"
-                  className={`text-[11px] font-medium border ${divisionStyle}`}
-                >
-                  {DIVISION_LABELS[application.division] || application.division}
-                </Badge>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-zinc-400">
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard(application.email, "email")}
-                  className="group inline-flex items-center gap-1 hover:text-sky-300 transition-colors"
-                >
-                  <span>{application.email}</span>
-                  {copiedField === "email" ? (
-                    <Check className="h-3 w-3 text-emerald-400" />
-                  ) : (
-                    <Copy className="h-3 w-3 opacity-0 group-hover:opacity-100 text-sky-400 transition-opacity" />
-                  )}
-                </button>
-
-                {application.phone && (
-                  <>
-                    <span className="text-zinc-600">·</span>
-                    <button
-                      type="button"
-                      onClick={() => copyToClipboard(application.phone, "phone")}
-                      className="group inline-flex items-center gap-1 hover:text-sky-300 transition-colors"
-                    >
-                      <span>{application.phone}</span>
-                      {copiedField === "phone" ? (
-                        <Check className="h-3 w-3 text-emerald-400" />
-                      ) : (
-                        <Copy className="h-3 w-3 opacity-0 group-hover:opacity-100 text-sky-400 transition-opacity" />
-                      )}
-                    </button>
-                  </>
-                )}
-
-                {formattedDate && (
-                  <>
-                    <span className="text-zinc-600">·</span>
-                    <span className="text-zinc-500">Applied {formattedDate}</span>
-                  </>
-                )}
-              </div>
-            </div>
+    <div className="space-y-4 border-b border-white/[0.08] bg-[#0b0d15] px-4 pb-4 pt-5 sm:px-6">
+      <SheetHeader className="space-y-4 p-0 pr-10 text-left">
+        <div className="flex items-start gap-4">
+          <div className={cn("flex size-14 shrink-0 items-center justify-center rounded-2xl border font-mono text-lg font-bold", divisionStyle)}>
+            {initials}
           </div>
-
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold shrink-0 ${statusConfig.className}`}
-          >
-            <span className={`h-1.5 w-1.5 rounded-full ${statusConfig.dot}`} />
-            {statusConfig.label}
-          </span>
+          <div className="min-w-0 flex-1 space-y-2">
+            <span className={cn("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold", statusConfig.className)}>
+              <span className={cn("size-1.5 rounded-full", statusConfig.dot)} />
+              {statusConfig.label}
+            </span>
+            <SheetTitle className="text-balance text-xl font-bold leading-tight tracking-tight text-white">{application.name}</SheetTitle>
+          </div>
         </div>
 
-        <SheetDescription className="sr-only">
-          Candidate application dossier for {application.name}
-        </SheetDescription>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className={cn("rounded-md border px-2 py-1 font-medium", divisionStyle)}>
+            {DIVISION_LABELS[application.division] || application.division}
+          </span>
+          {application.referenceCode && (
+            <span className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1 font-mono text-zinc-300">
+              <Hash aria-hidden className="size-3 text-zinc-500" />
+              {application.referenceCode}
+            </span>
+          )}
+          {formattedDate && (
+            <span className="inline-flex items-center gap-1 px-1 text-zinc-500">
+              <CalendarDays aria-hidden className="size-3.5" />
+              Applied {formattedDate}
+            </span>
+          )}
+        </div>
+
+        <SheetDescription className="sr-only">Candidate application dossier for {application.name}</SheetDescription>
       </SheetHeader>
 
-      <div className="flex flex-wrap items-center gap-2 pt-1">
+      <div className="space-y-2">
+        <ApplicantContactRow
+          icon={Mail}
+          value={application.email}
+          copyLabel="email"
+          copied={copiedField === "email"}
+          onCopy={() => copyToClipboard(application.email, "email")}
+          actions={[{ href: `mailto:${application.email}`, label: "Send email", icon: Mail }]}
+        />
+        {application.phone && (
+          <ApplicantContactRow
+            icon={Phone}
+            value={application.phone}
+            copyLabel="phone"
+            copied={copiedField === "phone"}
+            onCopy={() => copyToClipboard(application.phone, "phone")}
+            actions={[
+              { href: `tel:${application.phone}`, label: "Call", icon: Phone },
+              { href: `https://wa.me/${toWhatsAppNumber(application.phone)}`, label: "WhatsApp", icon: MessageCircle, external: true },
+            ]}
+          />
+        )}
+      </div>
+
+      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-0.5 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0">
         <Button
           variant="outline"
           size="sm"
           asChild
-          className="h-7 gap-1.5 rounded-md border-emerald-500/30 bg-emerald-500/10 px-2.5 text-xs font-semibold text-emerald-300 hover:border-emerald-500/50 hover:bg-emerald-500/20 hover:text-emerald-200 transition-all active:scale-[0.97]"
+          className="h-9 shrink-0 gap-1.5 rounded-full border-emerald-500/30 bg-emerald-500/10 px-3.5 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 hover:text-emerald-200 active:scale-[0.97]"
         >
-          <a
-            href={application.cvLink}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href={application.cvLink} target="_blank" rel="noopener noreferrer">
+            <FileText className="size-3.5" />
             <span>Open Resume / CV</span>
-            <ExternalLink className="h-3 w-3 text-emerald-400 opacity-80" />
           </a>
         </Button>
-
-        {application.github && (
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="h-7 gap-1.5 rounded-md border-white/10 bg-white/[0.03] px-2.5 text-xs text-zinc-300 hover:border-white/25 hover:bg-white/[0.08] hover:text-white transition-all active:scale-[0.97]"
-          >
-            <a
-              href={application.github}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>GitHub</span>
-              <ExternalLink className="h-3 w-3 text-zinc-500" />
+        {links.map((chip) => (
+          <Button key={chip.key} variant="outline" size="sm" asChild className={cn("h-9 shrink-0 gap-1.5 rounded-full px-3.5 text-xs font-medium active:scale-[0.97]", chip.className)}>
+            <a href={application[chip.key]} target="_blank" rel="noopener noreferrer">
+              <span>{chip.label}</span>
+              <ExternalLink className="size-3 opacity-70" />
             </a>
           </Button>
-        )}
-
-        {application.linkedin && (
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="h-7 gap-1.5 rounded-md border-sky-500/30 bg-sky-500/10 px-2.5 text-xs font-medium text-sky-300 hover:border-sky-500/50 hover:bg-sky-500/20 transition-all active:scale-[0.97]"
-          >
-            <a
-              href={application.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>LinkedIn</span>
-              <ExternalLink className="h-3 w-3 text-sky-400 opacity-80" />
-            </a>
-          </Button>
-        )}
-
-        {application.portfolio && (
-          <Button
-            variant="outline"
-            size="sm"
-            asChild
-            className="h-7 gap-1.5 rounded-md border-indigo-500/30 bg-indigo-500/10 px-2.5 text-xs font-medium text-indigo-300 hover:border-indigo-500/50 hover:bg-indigo-500/20 transition-all active:scale-[0.97]"
-          >
-            <a
-              href={application.portfolio}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Portfolio</span>
-              <ExternalLink className="h-3 w-3 text-indigo-400 opacity-80" />
-            </a>
-          </Button>
-        )}
+        ))}
       </div>
     </div>
   );
