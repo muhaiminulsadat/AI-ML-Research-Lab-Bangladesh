@@ -74,7 +74,7 @@ const getAppLinks = (role) => {
   if (role === "admin") {
     baseLinks.push(
       {href: "/admin", label: "Admin Panel", icon: ShieldCheck},
-      {href: "/admin/recruitment", label: "Recruitment", icon: UserCheck},
+      {href: "/admin/recruitment", label: "Manage Recruitment", icon: UserCheck},
       {href: "/admin/members", label: "Manage Members", icon: Users},
       {href: "/admin/courses", label: "Manage Courses", icon: GraduationCap},
       {href: "/admin/workshops", label: "Manage Workshops", icon: Calendar},
