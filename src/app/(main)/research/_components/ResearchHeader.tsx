@@ -3,19 +3,13 @@
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import type { StatusFilter } from "@/lib/research";
+import { STATUS_OPTIONS, type StatusFilter } from "@/lib/research";
 import { useResearchFilterStore } from "@/stores/researchFilter.store";
 
 interface ResearchHeaderProps {
   stats: { published: number; ongoing: number; authors: number };
   statusCounts: Record<StatusFilter, number>;
 }
-
-const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "published", label: "Published" },
-  { value: "ongoing", label: "In progress" },
-];
 
 export default function ResearchHeader({ stats, statusCounts }: ResearchHeaderProps) {
   const { search, status, setSearch, setStatus } = useResearchFilterStore();

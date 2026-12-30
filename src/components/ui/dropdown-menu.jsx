@@ -53,7 +53,7 @@ function DropdownMenuGroup({
 
 function DropdownMenuItem({
   className,
-  inset,
+  inset = undefined,
   variant = "default",
   ...props
 }) {

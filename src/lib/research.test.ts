@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCitation, filterPublications, getInitials, getResearchStats, getTopics, getVenueCode, groupByYear, UNDATED, type Publication } from "./research";
+import { buildCitation, filterPublications, getInitials, getMissingDetails, getResearchStats, getTopics, getVenueCode, groupByYear, UNDATED, type Publication } from "./research";
 
 const make = (over: Partial<Publication>): Publication => ({
   _id: "1",
@@ -89,5 +89,15 @@ describe("getInitials", () => {
   it("handles single names and empty input", () => {
     expect(getInitials("Apurbo")).toBe("A");
     expect(getInitials("  ")).toBe("");
+  });
+});
+
+describe("getMissingDetails", () => {
+  it("lists empty, blank and absent details", () => {
+    const pub = make({ paperUrl: undefined, abstract: "  ", venue: "", tags: [] });
+    expect(getMissingDetails(pub).map((d) => d.field)).toEqual(["paperUrl", "abstract", "venue", "tags"]);
+  });
+  it("returns nothing for a complete paper without code", () => {
+    expect(getMissingDetails(make({ paperUrl: "https://x.pdf", abstract: "Text" }))).toEqual([]);
   });
 });

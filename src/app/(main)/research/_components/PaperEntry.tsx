@@ -3,12 +3,12 @@
 import toast from "react-hot-toast";
 import { ChevronDown, FileText, GitBranch, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
 import { buildCitation, getInitials, getVenueCode, type Publication } from "@/lib/research";
 import { useResearchFilterStore } from "@/stores/researchFilter.store";
-import PaperCover from "./PaperCover";
+import PaperCover from "@/components/publications/PaperCover";
+import PublicationStatusBadge from "@/components/publications/PublicationStatusBadge";
 
 const ACTION = "h-8 gap-1.5 rounded-lg px-3 text-xs active:scale-[0.97]";
 
@@ -39,13 +39,7 @@ export default function PaperEntry({ pub, anchorId }: { pub: Publication; anchor
 
       <div className="min-w-0 space-y-3">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge
-            variant="outline"
-            className={cn("gap-1.5", isPublished ? "border-success/30 bg-success/10 text-success" : "border-warning/30 bg-warning/10 text-warning")}
-          >
-            <span className={cn("size-1.5 rounded-full", isPublished ? "bg-success" : "animate-pulse bg-warning")} />
-            {isPublished ? "Published" : "In progress"}
-          </Badge>
+          <PublicationStatusBadge status={pub.status} />
           {pub.venue && <span className="min-w-0 truncate text-xs text-muted-foreground">{pub.venue}</span>}
         </div>
 

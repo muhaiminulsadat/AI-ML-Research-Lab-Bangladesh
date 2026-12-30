@@ -22,6 +22,30 @@ export interface PublicationFilters {
 
 export const UNDATED = "Undated";
 
+export const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "published", label: "Published" },
+  { value: "ongoing", label: "In progress" },
+];
+
+export type PublicationDetail = "paperUrl" | "abstract" | "venue" | "tags";
+
+const DETAIL_LABELS: Record<PublicationDetail, string> = {
+  paperUrl: "Paper link",
+  abstract: "Abstract",
+  venue: "Venue",
+  tags: "Tags",
+};
+
+export function getMissingDetails(pub: Publication) {
+  return (Object.keys(DETAIL_LABELS) as PublicationDetail[])
+    .filter((field) => {
+      const value = pub[field];
+      return Array.isArray(value) ? value.length === 0 : !value?.trim();
+    })
+    .map((field) => ({ field, label: DETAIL_LABELS[field] }));
+}
+
 export function filterPublications(publications: Publication[], { search, status, topic }: PublicationFilters) {
   const query = search.trim().toLowerCase();
   return publications.filter((pub) => {

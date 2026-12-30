@@ -262,7 +262,7 @@ export default function Navbar({isMobileOnly = false}) {
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {allLinks.map((link) => (
               <NavLink key={link.href} {...link} />
             ))}
@@ -276,7 +276,7 @@ export default function Navbar({isMobileOnly = false}) {
                 <DropdownMenuTrigger asChild>
                   <Button
                     variant="ghost"
-                    className="hidden md:flex items-center gap-2 h-10 px-2.5 rounded-full hover:bg-muted/80 transition-all duration-200 group cursor-pointer"
+                    className="hidden lg:flex items-center gap-2 h-10 px-2.5 rounded-full hover:bg-muted/80 transition-all duration-200 group cursor-pointer"
                   >
                     <div className="relative">
                       <Avatar className="h-7 w-7 ring-2 ring-border ring-offset-1 ring-offset-background transition-all duration-200 group-hover:ring-primary/30">
@@ -405,7 +405,7 @@ export default function Navbar({isMobileOnly = false}) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <div className="hidden md:flex items-center gap-2">
+              <div className="hidden lg:flex items-center gap-2">
                 <Link href="/login">
                   <Button variant="ghost" size="sm" className="cursor-pointer">
                     Log in
@@ -425,7 +425,7 @@ export default function Navbar({isMobileOnly = false}) {
                 <Button
                   variant="ghost"
                   size="icon"
-                  className="md:hidden h-9 w-9 cursor-pointer"
+                  className="lg:hidden h-9 w-9 cursor-pointer"
                 >
                   <Menu className="h-4 w-4" />
                   <span className="sr-only">Toggle menu</span>

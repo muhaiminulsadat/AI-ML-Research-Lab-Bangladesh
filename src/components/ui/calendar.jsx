@@ -8,14 +8,14 @@ import { Button, buttonVariants } from "@/components/ui/button"
 import { CaretLeftIcon, CaretRightIcon, CaretDownIcon } from "@phosphor-icons/react"
 
 function Calendar({
-  className,
-  classNames,
+  className = undefined,
+  classNames = undefined,
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
-  locale,
-  formatters,
-  components,
+  locale = undefined,
+  formatters = undefined,
+  components = undefined,
   ...props
 }) {
   const defaultClassNames = getDefaultClassNames()

@@ -1,8 +1,8 @@
 "use client";
 
 import { X } from "lucide-react";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { formatCommaList, parseCommaList } from "@/lib/commaList";
 import { cn } from "@/lib/utils";
 
@@ -13,6 +13,7 @@ type CommaListFieldProps = {
   onChange: (value: string) => void;
   placeholder?: string;
   required?: boolean;
+  invalid?: boolean;
   disabled?: boolean;
   chipClassName?: string;
 };
@@ -24,6 +25,7 @@ export default function CommaListField({
   onChange,
   placeholder,
   required = false,
+  invalid = false,
   disabled = false,
   chipClassName,
 }: CommaListFieldProps) {
@@ -35,15 +37,18 @@ export default function CommaListField({
         {label} {required && <span className="text-destructive">*</span>}{" "}
         <span className="text-muted-foreground text-xs font-normal">(Comma-separated)</span>
       </Label>
-      <Input
+      <Textarea
         id={id}
+        rows={1}
         placeholder={placeholder}
         value={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(e) => onChange(e.target.value.replace(/\s*\n\s*/g, ", "))}
         onKeyDown={(e) => {
           if (e.key === "Enter") e.preventDefault();
         }}
+        aria-invalid={invalid || undefined}
         disabled={disabled}
+        className="min-h-11 resize-none py-2.5 text-base sm:min-h-9 sm:py-2 sm:text-sm"
       />
       {items.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mt-1">
@@ -51,7 +56,7 @@ export default function CommaListField({
             <span
               key={item}
               className={cn(
-                "inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md border",
+                "inline-flex items-center gap-1 max-w-full text-xs font-medium py-0.5 pl-2 pr-0.5 rounded-md border",
                 chipClassName,
               )}
             >
@@ -61,9 +66,9 @@ export default function CommaListField({
                 aria-label={`Remove ${item}`}
                 onClick={() => onChange(formatCommaList(items.filter((v) => v !== item)))}
                 disabled={disabled}
-                className="hover:text-foreground transition-colors cursor-pointer"
+                className="grid size-7 place-items-center rounded transition-colors hover:text-foreground cursor-pointer sm:size-5"
               >
-                <X className="h-3 w-3" />
+                <X aria-hidden className="size-3.5 sm:size-3" />
               </button>
             </span>
           ))}
