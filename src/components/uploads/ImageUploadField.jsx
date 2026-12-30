@@ -4,7 +4,7 @@ import {useEffect, useRef, useState} from "react";
 import Image from "next/image";
 import {uploadToImageKit} from "@/lib/imagekitUpload";
 import {Camera, Loader2, Upload, UploadCloud} from "lucide-react";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 
 import {Button} from "@/components/ui/button";
 import {Label} from "@/components/ui/label";

@@ -3,7 +3,7 @@ import {useState} from "react";
 import {Button} from "@/components/ui/button";
 import {Card, CardContent, CardDescription, CardHeader, CardTitle} from "@/components/ui/card";
 import {runMigration} from "@/actions/migration.action";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {RefreshCcw, AlertTriangle, CheckCircle} from "lucide-react";
 import {cn} from "@/lib/utils";
 import Link from "next/link";

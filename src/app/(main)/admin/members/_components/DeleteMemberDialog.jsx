@@ -15,7 +15,7 @@ import {Input} from "@/components/ui/input";
 import {Checkbox} from "@/components/ui/checkbox";
 import {Trash2, AlertTriangle, ArrowRight, Trash} from "lucide-react";
 import {deleteUser} from "@/actions/user.action";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {cn} from "@/lib/utils";
 
 export default function DeleteMemberDialog({member, onDeleteSuccess}) {

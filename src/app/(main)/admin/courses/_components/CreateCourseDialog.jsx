@@ -1,7 +1,7 @@
 "use client";
 
 import {useState} from "react";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {Loader2, X} from "lucide-react";
 import {authClient} from "@/lib/auth-client";
 import {createCourse} from "@/actions/course.action";

@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/select";
 import {Loader2, Save, ArrowLeft} from "lucide-react";
 import Link from "next/link";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {format} from "date-fns";
 import ImageUploadField from "@/components/uploads/ImageUploadField";
 

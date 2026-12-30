@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "sonner";
+import { toast } from "react-hot-toast";
 import { Loader2, Video } from "lucide-react";
 import { addLectureToModule } from "@/actions/course.action";
 

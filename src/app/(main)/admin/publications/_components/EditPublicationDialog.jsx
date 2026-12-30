@@ -1,8 +1,8 @@
 "use client";
 
 import {useState, useEffect} from "react";
-import {toast} from "sonner";
-import {Loader2, X} from "lucide-react";
+import {toast} from "react-hot-toast";
+import {Loader2} from "lucide-react";
 import {updatePublication} from "@/actions/publication.action";
 
 import {
@@ -28,6 +28,8 @@ import {format} from "date-fns";
 import {Popover, PopoverContent, PopoverTrigger} from "@/components/ui/popover";
 import {Calendar} from "@/components/ui/calendar";
 import {cn} from "@/lib/utils";
+import {formatCommaList, parseCommaList} from "@/lib/commaList";
+import CommaListField from "./CommaListField";
 import {CalendarIcon} from "lucide-react";
 
 export default function EditPublicationDialog({
@@ -47,8 +49,6 @@ export default function EditPublicationDialog({
     abstract: "",
     paperUrl: "",
     codeUrl: "",
-    authors: [],
-    tags: [],
     date: new Date(),
   });
 
@@ -62,10 +62,10 @@ export default function EditPublicationDialog({
           abstract: publication.abstract || "",
           paperUrl: publication.paperUrl || "",
           codeUrl: publication.codeUrl || "",
-          authors: publication.authors || [],
-          tags: publication.tags || [],
           date: publication.date ? new Date(publication.date) : new Date(),
         });
+        setAuthorInput(formatCommaList(publication.authors));
+        setTagInput(formatCommaList(publication.tags));
       }, 0);
     }
   }, [publication]);
@@ -75,40 +75,24 @@ export default function EditPublicationDialog({
     setFormData((prev) => ({...prev, [name]: value}));
   };
 
-  const handleArrayAdd = (e, inputState, setInputState, arrayField) => {
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const val = inputState.trim();
-      if (val && !formData[arrayField].includes(val)) {
-        setFormData((prev) => ({
-          ...prev,
-          [arrayField]: [...prev[arrayField], val],
-        }));
-      }
-      setInputState("");
-    }
-  };
-
-  const handleArrayRemove = (valToRemove, arrayField) => {
-    setFormData((prev) => ({
-      ...prev,
-      [arrayField]: prev[arrayField].filter((v) => v !== valToRemove),
-    }));
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (!formData.title.trim()) {
       return toast.error("Title is required.");
     }
-    if (formData.authors.length === 0) {
+    const authors = parseCommaList(authorInput);
+    if (authors.length === 0) {
       return toast.error("At least one author is required.");
     }
 
     setLoading(true);
 
-    const res = await updatePublication(publication._id, formData);
+    const res = await updatePublication(publication._id, {
+      ...formData,
+      authors,
+      tags: parseCommaList(tagInput),
+    });
 
     setLoading(false);
 
@@ -173,43 +157,16 @@ export default function EditPublicationDialog({
               </div>
             </div>
 
-            <div className="grid gap-2">
-              <Label htmlFor="edit-pub-authors" className="text-sm font-medium">
-                Authors <span className="text-destructive">*</span>{" "}
-                <span className="text-muted-foreground text-xs font-normal">
-                  (Press Enter to add)
-                </span>
-              </Label>
-              <Input
-                id="edit-pub-authors"
-                placeholder="e.g. Muhaiminul Islam Sadat"
-                value={authorInput}
-                onChange={(e) => setAuthorInput(e.target.value)}
-                onKeyDown={(e) =>
-                  handleArrayAdd(e, authorInput, setAuthorInput, "authors")
-                }
-                disabled={loading}
-              />
-              {formData.authors.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-1">
-                  {formData.authors.map((author) => (
-                    <span
-                      key={author}
-                      className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md bg-primary/10 text-primary border border-primary/20"
-                    >
-                      {author}
-                      <button
-                        type="button"
-                        onClick={() => handleArrayRemove(author, "authors")}
-                        className="hover:text-foreground transition-colors cursor-pointer"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
+            <CommaListField
+              id="edit-pub-authors"
+              label="Authors"
+              value={authorInput}
+              onChange={setAuthorInput}
+              placeholder="e.g. Muhaiminul Islam Sadat, Apurbo Kumar"
+              required
+              disabled={loading}
+              chipClassName="bg-primary/10 text-primary border-primary/20"
+            />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="grid gap-2">
@@ -306,43 +263,15 @@ export default function EditPublicationDialog({
               />
             </div>
 
-            <div className="grid gap-2">
-              <Label htmlFor="edit-pub-tags" className="text-sm font-medium">
-                Tags{" "}
-                <span className="text-muted-foreground text-xs font-normal">
-                  (Press Enter to add)
-                </span>
-              </Label>
-              <Input
-                id="edit-pub-tags"
-                placeholder="e.g. computer-vision"
-                value={tagInput}
-                onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={(e) =>
-                  handleArrayAdd(e, tagInput, setTagInput, "tags")
-                }
-                disabled={loading}
-              />
-              {formData.tags.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 mt-1">
-                  {formData.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-md bg-muted text-muted-foreground border border-border/40"
-                    >
-                      {tag}
-                      <button
-                        type="button"
-                        onClick={() => handleArrayRemove(tag, "tags")}
-                        className="hover:text-foreground transition-colors cursor-pointer"
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
+            <CommaListField
+              id="edit-pub-tags"
+              label="Tags"
+              value={tagInput}
+              onChange={setTagInput}
+              placeholder="e.g. computer-vision, deep-learning"
+              disabled={loading}
+              chipClassName="bg-muted text-muted-foreground border-border/40"
+            />
           </div>
 
           <DialogFooter>

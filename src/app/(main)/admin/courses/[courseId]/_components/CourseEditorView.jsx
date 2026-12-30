@@ -6,7 +6,7 @@ import {useRouter} from "next/navigation";
 import {ArrowLeft, Edit, Plus, Trash2, PlayCircle, Clock, Pencil} from "lucide-react";
 import {Button} from "@/components/ui/button";
 import {Badge} from "@/components/ui/badge";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {toggleCoursePublish, deleteModule, deleteLecture, deleteCourse} from "@/actions/course.action";
 import {useConfirm} from "@/hooks/useConfirm";
 import CreateModuleDialog from "./CreateModuleDialog";

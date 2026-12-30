@@ -14,7 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {registerForWorkshop} from "@/actions/workshop.action";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {Loader2, CheckCircle2} from "lucide-react";
 import Link from "next/link";
 import {Card} from "@/components/ui/card";

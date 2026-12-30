@@ -17,7 +17,7 @@ import {
   deleteWorkshopRegistration,
 } from "@/actions/workshop.action";
 import {format} from "date-fns";
-import {toast} from "sonner";
+import {toast} from "react-hot-toast";
 import {
   Check,
   X,
