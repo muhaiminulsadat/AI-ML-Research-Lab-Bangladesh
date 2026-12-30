@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import {Badge} from "@/components/ui/badge";
 import {Separator} from "@/components/ui/separator";
+import SectionHeading from "./SectionHeading";
 
 const domains = [
   {
@@ -65,17 +66,15 @@ export default function DomainsSection() {
     <section className="border-t border-border/30 space-y-6">
       {/* ── Section header ───────────────────────────────────── */}
       <div className="flex flex-col items-center text-center sm:text-left sm:flex-row sm:items-end justify-between gap-6">
-        <div className="space-y-4 flex flex-col items-center sm:items-start">
-          {/* eyebrow */}
-          <p className="font-mono text-[11px] tracking-[0.22em] text-primary/70 uppercase">
-            // Focus Domains
-          </p>
-
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tighter text-foreground leading-none">
-            Where we push
-            <br className="hidden sm:block" /> the boundaries
-          </h2>
-        </div>
+        <SectionHeading
+          eyebrow="Focus Domains"
+          title={
+            <>
+              Where we push
+              <br className="hidden sm:block" /> the boundaries
+            </>
+          }
+        />
 
         <p className="text-muted-foreground max-w-xs text-sm leading-relaxed text-center sm:text-right">
           Investigating high-impact disciplines across the spectrum of
@@ -88,10 +87,10 @@ export default function DomainsSection() {
         {domains.map((domain, i) => (
           <div
             key={i}
-            className={`group relative flex flex-col p-7 rounded-2xl bg-[#090A0F] border border-white/5 hover:bg-[#0D0F14] hover:-translate-y-1 shadow-lg transition-all duration-300 cursor-default overflow-hidden`}
+            className={`group relative flex flex-col p-6 rounded-2xl bg-[#090A0F] border border-white/5 hover:bg-[#0D0F14] hover:-translate-y-1 shadow-lg transition-all duration-300 cursor-default overflow-hidden`}
           >
             {/* ── card top row: icon + index ── */}
-            <div className="flex items-start justify-between mb-8">
+            <div className="flex items-start justify-between mb-5">
               {/* icon box */}
               <div
                 className={`size-12 rounded-[14px] flex items-center justify-center shrink-0 ${domain.bg} group-hover:scale-105 transition-all duration-300`}
@@ -118,7 +117,7 @@ export default function DomainsSection() {
             </div>
 
             {/* ── title + desc ── */}
-            <div className="flex-1 space-y-2 mb-7 relative z-10">
+            <div className="flex-1 space-y-2 mb-5 relative z-10">
               <h3 className="text-[17px] font-bold tracking-tight text-white/90 leading-snug group-hover:text-white transition-colors duration-300">
                 {domain.title}
               </h3>

@@ -9,7 +9,7 @@ export default function OrgStructure() {
   return (
     <section
       ref={structRef}
-      className="space-y-16 border-t border-border/30 pt-24"
+      className="space-y-8 border-t border-border/30 pt-12 lg:space-y-10 lg:pt-16"
     >
       <div
         className="max-w-2xl mx-auto text-center space-y-4"

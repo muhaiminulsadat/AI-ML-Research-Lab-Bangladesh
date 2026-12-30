@@ -1,5 +1,6 @@
 import {GraduationCap, Building2, BookOpen, Mail} from "lucide-react";
 import Image from "next/image";
+import SectionHeading from "./SectionHeading";
 
 const ADVISORS = [
   {
@@ -64,24 +65,20 @@ const ADVISORS = [
 
 export default function AdvisorSection() {
   return (
-    <section className="relative py-24 bg-[#090A0F] rounded-2xl overflow-hidden my-16">
+    <section className="relative py-10 sm:py-14 bg-[#090A0F] rounded-2xl overflow-hidden">
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-sm font-semibold tracking-wider text-primary uppercase mb-3">
-            {"//"} Esteemed Guidance
-          </h2>
-          <h3 className="text-3xl md:text-5xl font-bold text-white mb-6">
-            Our Respected <span className="text-primary">Advisors</span>
-          </h3>
-          <p className="text-zinc-400 max-w-xl mx-auto text-lg leading-relaxed">
-            The guiding minds behind our academic direction and research
-            initiatives.
-          </p>
+      <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-6xl">
+        <div className="mb-8">
+          <SectionHeading
+            align="center"
+            eyebrow="Esteemed Guidance"
+            title="Our Respected Advisors"
+            description="The guiding minds behind our academic direction and research initiatives."
+          />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 max-w-6xl mx-auto">
           {ADVISORS.map((advisor) => {
             const ContactIcon = advisor.contactIcon;
             return (
@@ -90,10 +87,10 @@ export default function AdvisorSection() {
                 href={advisor.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative rounded-3xl p-6 md:p-8 flex flex-col items-center bg-[#0B0D14] border border-white/5 transition-colors hover:border-white/10 group cursor-pointer"
+                className="relative rounded-2xl p-5 md:p-6 flex flex-col items-center bg-[#0B0D14] border border-white/5 transition-colors hover:border-white/10 group cursor-pointer"
               >
                 {/* Avatar */}
-                <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-white/10 shrink-0 bg-linear-to-br from-white/5 to-transparent flex items-center justify-center p-1 relative overflow-hidden group-hover:border-primary/30 transition-colors duration-500 mt-2 mb-4 md:mb-6">
+                <div className="w-20 h-20 md:w-24 md:h-24 rounded-full border border-white/10 shrink-0 bg-linear-to-br from-white/5 to-transparent flex items-center justify-center p-1 relative overflow-hidden group-hover:border-primary/30 transition-colors duration-500 mb-4">
                   <div className="w-full h-full rounded-full bg-[#050508] border border-white/5 flex flex-col items-center justify-center text-primary/80 overflow-hidden relative">
                     {advisor.image ? (
                       <Image
@@ -110,7 +107,7 @@ export default function AdvisorSection() {
                 </div>
 
                 {/* Info */}
-                <div className="flex flex-col items-center text-center space-y-2 mb-6">
+                <div className="flex flex-col items-center text-center space-y-1.5 mb-4">
                   <h3 className="text-lg md:text-xl font-bold text-white group-hover:text-primary transition-colors">
                     {advisor.name}
                   </h3>
@@ -119,10 +116,10 @@ export default function AdvisorSection() {
                   </p>
                 </div>
 
-                <div className="w-full h-px bg-white/5 mb-6" />
+                <div className="w-full h-px bg-white/5 mb-4" />
 
                 {/* Details List */}
-                <div className="w-full flex flex-col gap-4 px-1 md:px-2">
+                <div className="w-full flex flex-col gap-3 px-1 md:px-2">
                   <div className="flex items-start gap-3">
                     <Building2 className="w-4 h-4 md:w-5 md:h-5 text-primary shrink-0 mt-0.5" />
                     <p className="text-sm text-zinc-400 leading-relaxed text-left">
@@ -137,12 +134,14 @@ export default function AdvisorSection() {
                     </p>
                   </div>
 
-                  <div className="flex items-center gap-3">
-                    <ContactIcon className="w-4 h-4 md:w-5 md:h-5 text-primary shrink-0" />
-                    <p className="text-sm text-zinc-400 text-left truncate">
-                      {advisor.contact}
-                    </p>
-                  </div>
+                  {advisor.contact && (
+                    <div className="flex items-center gap-3">
+                      <ContactIcon className="w-4 h-4 md:w-5 md:h-5 text-primary shrink-0" />
+                      <p className="text-sm text-zinc-400 text-left truncate">
+                        {advisor.contact}
+                      </p>
+                    </div>
+                  )}
                 </div>
               </a>
             );

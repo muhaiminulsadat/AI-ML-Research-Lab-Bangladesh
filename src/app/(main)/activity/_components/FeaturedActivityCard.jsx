@@ -20,7 +20,7 @@ export function FeaturedActivityCard({ activity }) {
   return (
     <article
       className={cn(
-        "group relative grid overflow-hidden rounded-2xl border border-border/50 bg-card/80 backdrop-blur-sm md:grid-cols-[1.35fr_1fr]",
+        "group relative grid grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl border border-border/50 bg-card/80 backdrop-blur-sm md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]",
         "transition-all duration-300 ease-out",
         "hover:border-border hover:shadow-xl hover:shadow-primary/5",
       )}
@@ -32,7 +32,7 @@ export function FeaturedActivityCard({ activity }) {
         )}
       />
 
-      <div className="relative min-h-[280px] overflow-hidden bg-muted/20 md:min-h-[440px]">
+      <div className="relative min-h-[220px] overflow-hidden bg-muted/20 md:min-h-[440px]">
         {activity.banner_image ? (
           <Image
             src={activity.banner_image}
@@ -59,8 +59,8 @@ export function FeaturedActivityCard({ activity }) {
         </div>
       </div>
 
-      <div className="relative z-10 flex flex-col justify-center p-6 md:p-8 lg:p-10">
-        <div className="mb-5 flex flex-wrap gap-2">
+      <div className="relative z-10 flex flex-col justify-center p-5 md:p-8">
+        <div className="mb-4 flex flex-wrap gap-2">
           {activity.start_date && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-muted/40 px-3 py-1.5 text-xs text-muted-foreground">
               <Calendar className="h-3 w-3 text-primary/60" />
@@ -95,7 +95,7 @@ export function FeaturedActivityCard({ activity }) {
         )}
 
         {previews.length > 0 && (
-          <div className="mt-8 border-t border-border/50 pt-6">
+          <div className="mt-5 border-t border-border/50 pt-5">
             <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
               Gallery preview
             </p>
@@ -118,7 +118,7 @@ export function FeaturedActivityCard({ activity }) {
           </div>
         )}
 
-        <div className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-primary">
+        <div className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary">
           View full gallery
           <span className="flex h-8 w-8 items-center justify-center rounded-full border border-primary/30 transition-colors duration-200 group-hover:bg-primary group-hover:text-primary-foreground">
             <ArrowUpRight className="h-4 w-4" />

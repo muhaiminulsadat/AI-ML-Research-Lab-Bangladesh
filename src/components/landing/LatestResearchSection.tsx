@@ -2,9 +2,10 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getPublications } from "@/actions/publication.action";
 import { Button } from "@/components/ui/button";
+import { getThreadPeople } from "@/lib/authorThreads";
 import type { Publication } from "@/lib/research";
-import { cn } from "@/lib/utils";
-import LatestPaperCard from "./LatestPaperCard";
+import ResearchThreads from "./ResearchThreads";
+import SectionHeading from "./SectionHeading";
 
 const MAX_PAPERS = 3;
 
@@ -13,28 +14,18 @@ export default async function LatestResearchSection() {
   const papers: Publication[] = result.success ? result.data.slice(0, MAX_PAPERS) : [];
   if (papers.length === 0) return null;
 
-  const [lead, ...rest] = papers;
-
   return (
-    <section aria-labelledby="latest-research-heading" className="space-y-8 sm:space-y-10">
-      <div className="space-y-4">
-        <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-primary/70">{"// Published Papers"}</p>
-        <h2
-          id="latest-research-heading"
-          className="text-3xl font-bold leading-none tracking-tighter text-foreground sm:text-4xl"
-        >
-          Latest research
-        </h2>
+    <section
+      aria-labelledby="latest-research-heading"
+      className="grid gap-y-6 border-t border-border/30 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+    >
+      <SectionHeading id="latest-research-heading" eyebrow="Publications" title="Latest research" />
+
+      <div className="sm:col-span-2 sm:row-start-2">
+        <ResearchThreads papers={papers} people={getThreadPeople(papers)} />
       </div>
 
-      <div className={cn("grid gap-4", rest.length > 1 && "lg:grid-cols-2")}>
-        <LatestPaperCard pub={lead} isLead className={cn(rest.length > 1 && "lg:col-span-2")} />
-        {rest.map((pub) => (
-          <LatestPaperCard key={pub._id} pub={pub} />
-        ))}
-      </div>
-
-      <Button asChild variant="outline" className="h-11 w-full gap-2 px-5 active:scale-[0.97] sm:w-auto">
+      <Button asChild variant="outline" className="h-11 gap-2 px-5 text-sm active:scale-[0.97] sm:col-start-2 sm:row-start-1">
         <Link href="/research">
           View all research
           <ArrowRight aria-hidden className="size-4" />

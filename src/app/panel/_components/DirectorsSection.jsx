@@ -15,7 +15,7 @@ export default function DirectorsSection({directors}) {
           whileInView={{opacity: 1, y: 0}}
           viewport={{once: true}}
           transition={{duration: 0.5}}
-          className="flex flex-col items-center text-center sm:flex-row sm:items-end sm:justify-between sm:text-left gap-4 mb-12"
+          className="flex flex-col items-center text-center sm:flex-row sm:items-end sm:justify-between sm:text-left gap-4 mb-8"
         >
           <div className="space-y-2.5">
             <p className="font-mono text-[10px] tracking-[0.28em] text-primary/50 uppercase">

@@ -9,7 +9,7 @@ export default function Leadership() {
   return (
     <section
       ref={leadershipRef}
-      className="space-y-16 border-t border-border/30 pt-24"
+      className="space-y-8 border-t border-border/30 pt-12 lg:space-y-10 lg:pt-16"
     >
       <div
         className="flex flex-col items-center text-center sm:text-left sm:flex-row justify-between sm:items-end gap-6"

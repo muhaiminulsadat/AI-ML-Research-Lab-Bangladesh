@@ -46,7 +46,7 @@ export default function ResearchView({ publications }: { publications: Publicati
     <section className="mx-auto w-full max-w-7xl space-y-6 px-4 py-8 lg:px-8">
       <ResearchHeader stats={stats} statusCounts={statusCounts} />
 
-      <div className={cn("grid gap-6", hasIndex && "lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10")}>
+      <div className={cn("grid grid-cols-[minmax(0,1fr)] gap-6", hasIndex && "xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-10")}>
         {hasIndex && <ResearchIndex topics={topics} years={years} />}
 
         {visibleGroups.length === 0 ? (
@@ -70,7 +70,7 @@ export default function ResearchView({ publications }: { publications: Publicati
                     </span>
                   </h2>
                 )}
-                <div className="space-y-3">
+                <div className="space-y-4">
                   {group.items.map((pub) => (
                     <PaperEntry key={pub._id} pub={pub} />
                   ))}

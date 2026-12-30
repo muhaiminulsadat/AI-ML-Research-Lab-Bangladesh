@@ -37,8 +37,8 @@ export default function SponsorMarquee() {
   ];
 
   return (
-    <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] pb-16 overflow-hidden flex flex-col items-center">
-      <div className="max-w-screen-xl mx-auto px-4 md:px-8 mb-8 text-center relative z-10 w-full">
+    <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] overflow-hidden flex flex-col items-center">
+      <div className="max-w-screen-xl mx-auto px-4 md:px-8 mb-5 text-center relative z-10 w-full">
         <div className="inline-flex flex-col items-center justify-center gap-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/[0.03] shadow-[0_0_0_1px_rgba(255,255,255,0.05)_inset]">
             <Sparkles className="w-3.5 h-3.5 text-primary" />
@@ -49,7 +49,7 @@ export default function SponsorMarquee() {
         </div>
       </div>
 
-      <div className="relative w-full py-5 sm:py-10 bg-[#090A0F] border-y border-white/[0.03]">
+      <div className="relative w-full py-4 sm:py-6 bg-[#090A0F] border-y border-white/[0.03]">
         {/* Cyanish vignette effect: gentle cyan tint in the center fading to solid dark edges */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.08)_0%,#090A0F_80%)] pointer-events-none" />
 

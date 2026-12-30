@@ -20,7 +20,7 @@ export default function AboutPage() {
         />
       </div>
 
-      <main className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-20 pb-32 space-y-32">
+      <main className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 space-y-14 lg:space-y-20">
         <HeroMission />
         <NationalPipeline />
         <ResearchFocus />

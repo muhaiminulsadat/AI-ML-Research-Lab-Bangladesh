@@ -1,51 +1,50 @@
 "use client";
 
-import toast from "react-hot-toast";
-import { ChevronDown, FileText, GitBranch, Quote } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { cn } from "@/lib/utils";
-import { buildCitation, getInitials, getVenueCode, type Publication } from "@/lib/research";
-import { useResearchFilterStore } from "@/stores/researchFilter.store";
+import { ChevronDown } from "lucide-react";
 import PaperCover from "@/components/publications/PaperCover";
 import PublicationStatusBadge from "@/components/publications/PublicationStatusBadge";
-
-const ACTION = "h-8 gap-1.5 rounded-lg px-3 text-xs active:scale-[0.97]";
+import { Button } from "@/components/ui/button";
+import { getVenueCode, type Publication } from "@/lib/research";
+import { cn } from "@/lib/utils";
+import { useResearchFilterStore } from "@/stores/researchFilter.store";
+import PaperActions from "./PaperActions";
+import PaperAuthors from "./PaperAuthors";
 
 export default function PaperEntry({ pub, anchorId }: { pub: Publication; anchorId?: string }) {
   const { topic, toggleTopic, expanded, toggleExpanded } = useResearchFilterStore();
-  const isPublished = pub.status === "published";
   const isOpen = expanded.includes(pub._id);
   const date = pub.date ? new Date(pub.date) : null;
   const hasDate = Boolean(date && !Number.isNaN(date.getTime()));
-  const venueCode = getVenueCode(pub.venue);
   const abstractId = `abstract-${pub._id}`;
-
-  const copyCitation = async () => {
-    try {
-      await navigator.clipboard.writeText(buildCitation(pub));
-      toast.success("Citation copied");
-    } catch {
-      toast.error("Could not copy citation");
-    }
-  };
 
   return (
     <article
       id={anchorId}
-      className="group grid scroll-mt-24 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-4 rounded-xl border border-border bg-card p-4 transition-colors duration-200 hover:border-foreground/15 sm:grid-cols-[7rem_minmax(0,1fr)] sm:gap-5 sm:p-5"
+      className="group grid scroll-mt-24 grid-cols-[5.5rem_minmax(0,1fr)] gap-4 rounded-2xl border border-border bg-card p-4 transition-colors duration-200 hover:border-foreground/15 sm:grid-cols-[8rem_minmax(0,1fr)] sm:grid-rows-[auto_1fr] sm:gap-x-6 sm:gap-y-3 sm:p-6 xl:grid-cols-[9rem_minmax(0,1fr)]"
     >
-      <PaperCover seed={`${pub._id}${pub.title}`} date={hasDate ? date : null} code={venueCode} isPublished={isPublished} />
+      <div className="sm:row-span-2">
+        <PaperCover
+          seed={`${pub._id}${pub.title}`}
+          date={hasDate ? date : null}
+          code={getVenueCode(pub.venue)}
+          isPublished={pub.status === "published"}
+        />
+      </div>
 
-      <div className="min-w-0 space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <PublicationStatusBadge status={pub.status} />
-          {pub.venue && <span className="min-w-0 truncate text-xs text-muted-foreground">{pub.venue}</span>}
-        </div>
+      <div className="flex min-w-0 flex-col items-start justify-between gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-start sm:gap-x-3">
+        <PublicationStatusBadge status={pub.status} />
+        {pub.venue && <p className="min-w-0 text-pretty text-[13px] leading-normal text-muted-foreground">{pub.venue}</p>}
+      </div>
 
-        <h3 className="text-pretty text-lg font-semibold leading-snug tracking-[-0.01em] text-foreground">
+      <div className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2">
+        <h3 className="text-pretty text-xl font-bold leading-snug tracking-tight text-foreground sm:text-[1.375rem]">
           {pub.paperUrl ? (
-            <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" className="underline-offset-4 transition-colors hover:text-primary hover:underline">
+            <a
+              href={pub.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-sm underline-offset-4 outline-none transition-colors hover:text-primary hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            >
               {pub.title}
             </a>
           ) : (
@@ -53,20 +52,16 @@ export default function PaperEntry({ pub, anchorId }: { pub: Publication; anchor
           )}
         </h3>
 
-        <div className="flex items-center gap-2.5">
-          <div className="flex -space-x-1.5">
-            {pub.authors.slice(0, 4).map((author) => (
-              <Avatar key={author} title={author} className="size-7 border-2 border-card">
-                <AvatarFallback className="bg-secondary text-[10px] font-semibold text-foreground">{getInitials(author)}</AvatarFallback>
-              </Avatar>
-            ))}
-          </div>
-          <p className="min-w-0 text-sm text-muted-foreground">{pub.authors.join(", ")}</p>
+        <div className="mt-3">
+          <PaperAuthors authors={pub.authors} />
         </div>
 
         {pub.abstract && (
-          <div className="space-y-1">
-            <p id={abstractId} className={cn("max-w-[75ch] text-sm leading-relaxed text-foreground/70", !isOpen && "line-clamp-2")}>
+          <div className="mt-3">
+            <p
+              id={abstractId}
+              className={cn("max-w-[70ch] text-pretty text-sm leading-relaxed text-foreground/70", !isOpen && "line-clamp-3 sm:line-clamp-2")}
+            >
               {pub.abstract}
             </p>
             <button
@@ -74,52 +69,33 @@ export default function PaperEntry({ pub, anchorId }: { pub: Publication; anchor
               aria-expanded={isOpen}
               aria-controls={abstractId}
               onClick={() => toggleExpanded(pub._id)}
-              className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-1 rounded-md text-[13px] font-medium text-primary outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50 sm:min-h-8"
             >
               {isOpen ? "Show less" : "Read more"}
-              <ChevronDown aria-hidden className={cn("size-3.5 transition-transform duration-200", isOpen && "rotate-180")} />
+              <ChevronDown aria-hidden className={cn("size-4 transition-transform duration-200", isOpen && "rotate-180")} />
             </button>
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
-          <div className="flex flex-wrap gap-1.5">
-            {pub.tags.map((tag) => (
-              <Button
-                key={tag}
-                type="button"
-                variant="outline"
-                size="sm"
-                aria-pressed={topic === tag}
-                onClick={() => toggleTopic(tag)}
-                className={cn("h-6 rounded-full px-2.5 text-[11px]", topic === tag && "border-primary bg-primary/10 text-primary")}
-              >
-                {tag}
-              </Button>
-            ))}
-          </div>
-          <div className="ml-auto flex gap-1.5">
-            {pub.paperUrl && (
-              <Button asChild size="sm" className={ACTION}>
-                <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" aria-label="Open paper">
-                  <FileText aria-hidden className="size-3.5" />
-                  Paper
-                </a>
-              </Button>
-            )}
-            {pub.codeUrl && (
-              <Button asChild variant="outline" size="sm" className={ACTION}>
-                <a href={pub.codeUrl} target="_blank" rel="noopener noreferrer" aria-label="Open code">
-                  <GitBranch aria-hidden className="size-3.5" />
-                  Code
-                </a>
-              </Button>
-            )}
-            <Button type="button" variant="outline" size="sm" onClick={copyCitation} aria-label="Copy citation" className={ACTION}>
-              <Quote aria-hidden className="size-3.5" />
-              Cite
-            </Button>
-          </div>
+        <div className="mt-3 flex flex-col gap-4 border-t border-border pt-4 sm:flex-row sm:items-end sm:justify-between">
+          {pub.tags.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {pub.tags.map((tag) => (
+                <Button
+                  key={tag}
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  aria-pressed={topic === tag}
+                  onClick={() => toggleTopic(tag)}
+                  className={cn("h-8 rounded-full px-3 text-xs sm:h-7 sm:px-2.5", topic === tag && "border-primary bg-primary/10 text-primary")}
+                >
+                  {tag}
+                </Button>
+              ))}
+            </div>
+          )}
+          <PaperActions pub={pub} />
         </div>
       </div>
     </article>

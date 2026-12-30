@@ -20,7 +20,7 @@ async function WorkshopsList({currentTab}) {
 
   if (workshops.length === 0) {
     return (
-      <div className="text-center py-20 border border-white/5 rounded-xl bg-[#090A0F]/50">
+      <div className="text-center py-12 border border-white/5 rounded-xl bg-[#090A0F]/50">
         <p className="text-muted-foreground">
           No {currentTab} workshops found.
         </p>
@@ -136,7 +136,7 @@ async function WorkshopsTabs({searchParams}) {
 
 export default function WorkshopsPage({searchParams}) {
   return (
-    <div className="container mx-auto px-4 py-12 max-w-7xl">
+    <div className="container mx-auto px-4 pt-8 sm:pt-12 max-w-7xl">
       <Suspense fallback={<WorkshopsSkeleton />}>
         <WorkshopsTabs searchParams={searchParams} />
       </Suspense>

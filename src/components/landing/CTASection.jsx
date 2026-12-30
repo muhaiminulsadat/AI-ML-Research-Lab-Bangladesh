@@ -1,24 +1,23 @@
 import Link from "next/link";
 import {ArrowRight} from "lucide-react";
 import {Button} from "@/components/ui/button";
+import SectionHeading from "./SectionHeading";
 
 export default function CTASection() {
   return (
-    <section className="border-t border-border/30 pt-24 pb-12">
-      <div className="relative rounded-[3rem] overflow-hidden bg-card border border-border/30 px-6 py-20 sm:py-32 text-center text-balance flex flex-col justify-center items-center">
+    <section>
+      <div className="relative rounded-2xl overflow-hidden bg-card border border-border/30 px-6 py-10 sm:py-14 text-center text-balance flex flex-col justify-center items-center">
         {/* Clean inner radial flow */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--color-primary)_0%,transparent_70%)] opacity-[0.03] pointer-events-none" />
         <div className="absolute inset-0 bg-grid-subtle opacity-10 pointer-events-none" />
 
-        <div className="relative z-10 max-w-2xl mx-auto space-y-8">
-          <h2 className="text-4xl sm:text-5xl font-semibold tracking-tight text-foreground">
-            Join the intelligence frontier.
-          </h2>
-          <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-            We are intensely looking for brilliant theorists, scaling engineers,
-            and postdocs to accelerate upcoming multimodal initiatives.
-          </p>
-          <div className="pt-4 flex flex-col items-center gap-6">
+        <div className="relative z-10 max-w-2xl mx-auto space-y-6">
+          <SectionHeading
+            align="center"
+            title="Join the intelligence frontier."
+            description="We are intensely looking for brilliant theorists, scaling engineers, and postdocs to accelerate upcoming multimodal initiatives."
+          />
+          <div className="flex flex-col items-center gap-4">
             <Link href="/members">
               <Button
                 size="lg"

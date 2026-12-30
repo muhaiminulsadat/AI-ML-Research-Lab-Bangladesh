@@ -43,7 +43,7 @@ export default function MissionSection() {
       {/* ── attribution ──────────────────────────────────────── */}
 
       {/* ── bottom rule ──────────────────────────────────────── */}
-      <div className="flex items-center gap-4 mt-16">
+      <div className="flex items-center gap-4 mt-8 sm:mt-10">
         <Separator className="flex-1 bg-border/30" />
         <Microscope className="size-3.5 text-muted-foreground/30 shrink-0" />
         <Separator className="flex-1 bg-border/30" />

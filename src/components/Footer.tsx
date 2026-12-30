@@ -76,9 +76,9 @@ const linkClass = cn(
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t md:mt-24 border-white/5 bg-[#090A0F]">
+    <footer className="mt-12 border-t lg:mt-16 border-white/5 bg-[#090A0F]">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="flex flex-col items-center gap-6 py-8 md:flex-row md:justify-between md:gap-8">
+        <div className="flex flex-col items-center gap-5 py-6 md:flex-row md:justify-between md:gap-8">
           <Link href="/" className={cn("flex items-center gap-2.5", linkClass)}>
             <span className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-primary">
               <Image
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/5 py-5 text-xs text-zinc-500 sm:justify-between">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/5 py-4 text-xs text-zinc-500 sm:justify-between">
           <p>&copy; 2026 ML & AI Research Lab BD</p>
           <div className="flex gap-5">
             {legalLinks.map((link) => (

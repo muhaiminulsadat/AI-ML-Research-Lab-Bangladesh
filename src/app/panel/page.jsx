@@ -24,7 +24,7 @@ export default function PanelPage() {
   const divisionDataMap = {administration, research, ict, law, executives};
 
   return (
-    <div className="min-h-screen max-w-7xl mx-auto divide-y divide-border/20">
+    <div className="max-w-7xl mx-auto divide-y divide-border/20">
       <PanelHero totalMembers={totalMembers} />
       <DirectorsSection directors={directors} />
       <DivisionsSection dataMap={divisionDataMap} />

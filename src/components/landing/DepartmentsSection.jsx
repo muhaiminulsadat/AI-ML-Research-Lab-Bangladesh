@@ -5,6 +5,7 @@ import {motion} from "framer-motion";
 import Image from "next/image";
 import {Avatar, AvatarFallback, AvatarImage} from "@/components/ui/avatar";
 import panelMembers from "@/constants/panel";
+import SectionHeading from "./SectionHeading";
 
 const departmentsData = {
   directors: {
@@ -54,30 +55,26 @@ export default function DepartmentsSection() {
   const [activeTab, setActiveTab] = useState("directors");
 
   return (
-    <section className="relative rounded-2xl py-24 bg-[#090A0F] overflow-hidden">
+    <section className="relative rounded-2xl py-10 sm:py-14 bg-[#090A0F] overflow-hidden">
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] pointer-events-none" />
 
-      <div className="container mx-auto px-6 relative z-10 w-full max-w-6xl">
-        <div className="text-center mb-16">
-          <h2 className="text-sm font-semibold tracking-wider text-primary uppercase mb-3">
-            // Departments
-          </h2>
-          <h3 className="text-3xl md:text-5xl font-bold text-white mb-6">
-            Our Divisions
-          </h3>
-          <p className="text-zinc-400 max-w-2xl mx-auto text-lg leading-relaxed">
-            Meet the dedicated teams driving our organization forward across
-            various functional areas.
-          </p>
+      <div className="container mx-auto px-4 sm:px-6 relative z-10 w-full max-w-6xl">
+        <div className="mb-8">
+          <SectionHeading
+            align="center"
+            eyebrow="Departments"
+            title="Our Divisions"
+            description="Meet the dedicated teams driving our organization forward across various functional areas."
+          />
         </div>
 
         <div className="flex flex-col items-center">
-          <div className="inline-flex h-auto sm:h-12 items-center justify-center rounded-lg bg-white/5 p-1 text-zinc-400 border border-white/5 mb-8 w-full max-w-3xl overflow-x-auto flex-wrap sm:flex-nowrap gap-1">
+          <div className="grid grid-cols-3 sm:inline-flex h-auto sm:h-12 items-center justify-center rounded-lg bg-white/5 p-1 text-zinc-400 border border-white/5 mb-6 w-full max-w-3xl sm:overflow-x-auto gap-1">
             {Object.values(departmentsData).map((dept) => (
               <button
                 key={dept.id}
                 onClick={() => setActiveTab(dept.id)}
-                className={`inline-flex items-center justify-center whitespace-nowrap rounded-md px-6 py-2.5 sm:py-2 text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 flex-1 ${
+                className={`inline-flex items-center justify-center whitespace-nowrap rounded-md px-1 sm:px-6 py-2.5 sm:py-2 text-[13px] sm:text-sm font-medium ring-offset-background transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 flex-1 ${
                   activeTab === dept.id
                     ? "bg-white/10 text-white shadow-sm"
                     : "hover:bg-white/5 hover:text-zinc-200"
@@ -88,7 +85,7 @@ export default function DepartmentsSection() {
             ))}
           </div>
 
-          <div className="w-full min-h-[400px]">
+          <div className="w-full">
             {Object.values(departmentsData).map(
               (dept) =>
                 activeTab === dept.id && (
@@ -98,19 +95,19 @@ export default function DepartmentsSection() {
                     animate={{opacity: 1, y: 0}}
                     exit={{opacity: 0, y: -10}}
                     transition={{duration: 0.3}}
-                    className="flex flex-col gap-8"
+                    className="flex flex-col gap-6"
                   >
-                    <div className="text-center max-w-3xl mx-auto mb-4">
-                      <p className="text-zinc-400 text-base">
+                    <div className="text-center max-w-3xl mx-auto">
+                      <p className="text-sm leading-relaxed text-muted-foreground">
                         {dept.description}
                       </p>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
                       {dept.members.map((member, i) => (
                         <div
                           key={i}
-                          className="group relative p-6 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300"
+                          className="group relative p-4 sm:p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300"
                         >
                           <div className="flex items-center gap-4">
                             {member.url ? (
@@ -135,9 +132,9 @@ export default function DepartmentsSection() {
                               </Avatar>
                             )}
                             <div className="min-w-0">
-                              <h4 className="text-lg font-semibold text-white group-hover:text-primary transition-colors truncate">
+                              <h3 className="text-lg font-semibold text-white group-hover:text-primary transition-colors truncate">
                                 {member.name}
-                              </h4>
+                              </h3>
                               <p className="text-sm text-primary/80 font-medium truncate">
                                 {member.designation}
                               </p>

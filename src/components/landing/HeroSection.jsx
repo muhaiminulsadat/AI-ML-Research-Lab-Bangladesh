@@ -31,12 +31,12 @@ export default function HeroSection() {
       variants={containerVariants}
       initial="hidden"
       animate="show"
-      className="flex flex-col items-center justify-center text-center pt-8 space-y-8 relative z-10"
+      className="flex flex-col items-center justify-center text-center pt-8 space-y-6 sm:space-y-8 relative z-10"
     >
       <motion.div variants={itemVariants}>
         <Badge
           variant="outline"
-          className="px-4 py-1.5 rounded-full bg-secondary/30 backdrop-blur-md border-border/50 text-xs font-mono tracking-widest text-muted-foreground uppercase shadow-sm"
+          className="px-3 sm:px-4 py-1.5 rounded-full bg-secondary/30 backdrop-blur-md border-border/50 text-[10px] sm:text-xs font-mono tracking-wide sm:tracking-widest text-muted-foreground uppercase shadow-sm"
         >
           <Microscope className="w-3.5 h-3.5 text-primary mr-2 inline animate-pulse" />
           ML &amp; AI Research Lab, Bangladesh
@@ -49,7 +49,7 @@ export default function HeroSection() {
         className="text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] font-extrabold tracking-tighter max-w-5xl text-balance leading-[1.05] text-transparent bg-clip-text bg-linear-to-b from-foreground via-foreground/90 to-foreground/60"
       >
         Pioneering the Next Generation of{" "}
-        <span className="text-transparent bg-clip-text bg-linear-to-br from-primary via-primary/80 to-primary/40 drop-shadow-sm relative inline-block">
+        <span className="text-transparent bg-clip-text bg-linear-to-br from-primary via-primary/80 to-primary/40 drop-shadow-sm relative inline-block pb-[0.12em] -mb-[0.12em]">
           Machine Intelligence
         </span>
       </motion.h1>
@@ -64,7 +64,7 @@ export default function HeroSection() {
 
       <motion.div
         variants={itemVariants}
-        className="flex flex-col sm:flex-row items-center gap-4 pt-6"
+        className="flex flex-col sm:flex-row items-center gap-3 pt-2 sm:gap-4"
       >
         <Link href="/research">
           <Button

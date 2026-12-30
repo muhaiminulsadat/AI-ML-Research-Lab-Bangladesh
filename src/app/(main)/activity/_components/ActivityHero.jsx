@@ -20,7 +20,7 @@ export function ActivityHero() {
         }}
       />
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-14 md:pt-36 md:pb-20">
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8 md:pt-14 md:pb-10">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border/60 bg-card/80 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground backdrop-blur-sm">
             <Camera className="h-3.5 w-3.5 text-primary" />
@@ -46,7 +46,7 @@ export function ActivityHero() {
             research in Bangladesh.
           </p>
 
-          <div className="mx-auto mt-10 flex max-w-lg flex-wrap items-center justify-center gap-2 sm:gap-3">
+          <div className="mx-auto mt-6 flex max-w-lg flex-wrap items-center justify-center gap-2 sm:gap-3">
             {CATEGORIES.map(({ label, icon: Icon }) => (
               <div
                 key={label}

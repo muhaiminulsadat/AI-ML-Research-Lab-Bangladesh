@@ -9,7 +9,7 @@ export default function HeroMission() {
   return (
     <section
       ref={heroRef}
-      className="max-w-4xl mx-auto text-center space-y-12"
+      className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8"
       style={{
         opacity: heroInView ? 1 : 0,
         transform: heroInView ? "translateY(0)" : "translateY(16px)",
@@ -18,9 +18,9 @@ export default function HeroMission() {
     >
       <div className="space-y-6">
         <div className="font-mono text-[12px] tracking-[0.25em] text-primary/80 uppercase flex items-center justify-center gap-3">
-          <Separator className="w-8 bg-primary/30" />
-          About Us
-          <Separator className="w-8 bg-primary/30" />
+          <Separator className="max-w-8 bg-primary/30" />
+          <span className="whitespace-nowrap">About Us</span>
+          <Separator className="max-w-8 bg-primary/30" />
         </div>
         <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tighter text-foreground leading-[1.1]">
           Machine Learning & <br className="hidden sm:block" /> AI Research Lab,{" "}
@@ -30,7 +30,7 @@ export default function HeroMission() {
         </h1>
       </div>
 
-      <div className="relative pt-12 pb-8">
+      <div className="relative pt-6 pb-2">
         <span
           aria-hidden="true"
           className="pointer-events-none select-none absolute top-0 left-1/2 -translate-x-1/2 text-[12rem] font-bold leading-none text-primary/5 font-mono"

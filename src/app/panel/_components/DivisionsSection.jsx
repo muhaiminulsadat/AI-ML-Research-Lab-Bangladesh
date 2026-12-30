@@ -77,8 +77,8 @@ function DivisionSection({config, members}) {
 
 export default function DivisionsSection({dataMap}) {
   return (
-    <section className="py-10 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto space-y-16">
+    <section className="pt-10 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto space-y-10 lg:space-y-12">
         {/* Section header */}
         <motion.div
           initial={{opacity: 0, y: 16}}

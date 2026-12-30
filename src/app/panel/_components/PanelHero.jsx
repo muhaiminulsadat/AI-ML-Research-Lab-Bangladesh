@@ -20,7 +20,7 @@ const item = {
 
 export default function PanelHero({totalMembers}) {
   return (
-    <section className="relative flex flex-col items-center justify-center text-center overflow-hidden border-b border-border/30 min-h-[70vh] py-24 px-4 sm:px-6 lg:px-8 w-full">
+    <section className="relative flex flex-col items-center justify-center text-center overflow-hidden border-b border-border/30 py-12 sm:py-16 px-4 sm:px-6 lg:px-8 w-full">
       {/* Grid background */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -50,7 +50,7 @@ export default function PanelHero({totalMembers}) {
         variants={container}
         initial="hidden"
         animate="show"
-        className="relative z-10 flex flex-col items-center gap-7 w-full max-w-4xl mx-auto"
+        className="relative z-10 flex flex-col items-center gap-5 w-full max-w-4xl mx-auto"
       >
         {/* Badge */}
         <motion.div variants={item}>
@@ -66,7 +66,7 @@ export default function PanelHero({totalMembers}) {
         {/* Eyebrow */}
         <motion.p
           variants={item}
-          className="font-mono text-[11px] tracking-[0.3em] text-primary/50 uppercase -mb-4"
+          className="font-mono text-[11px] tracking-[0.3em] text-primary/50 uppercase -mb-2"
         >
           // The People Behind the Mission
         </motion.p>
@@ -98,7 +98,7 @@ export default function PanelHero({totalMembers}) {
         {/* Stats row */}
         <motion.div
           variants={item}
-          className="flex items-stretch justify-center divide-x divide-border/50 rounded-2xl border border-border/40 bg-secondary/20 backdrop-blur-sm overflow-hidden mt-4 w-full max-w-2xl"
+          className="flex items-stretch justify-center divide-x divide-border/50 rounded-2xl border border-border/40 bg-secondary/20 backdrop-blur-sm overflow-hidden mt-2 w-full max-w-2xl"
         >
           {[
             {icon: Users, value: totalMembers, label: "Members"},

@@ -10,10 +10,10 @@ import {ActivitiesGrid, ActivityGridSkeleton} from "./_components/ActivitiesGrid
 
 export default function ActivityPage() {
   return (
-    <div className="min-h-screen bg-background pb-20 md:pb-28">
+    <div className="bg-background">
       <ActivityHero />
 
-      <section className="container mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14">
+      <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-10">
         <Suspense fallback={<ActivityGridSkeleton />}>
           <ActivitiesGrid />
         </Suspense>

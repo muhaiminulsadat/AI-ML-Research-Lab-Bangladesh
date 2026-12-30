@@ -7,7 +7,7 @@ export default function NationalPipeline() {
   const [pipelineRef, pipelineInView] = useInView();
 
   return (
-    <section ref={pipelineRef} className="space-y-16">
+    <section ref={pipelineRef} className="space-y-8 lg:space-y-10">
       <div
         className="max-w-2xl mx-auto text-center space-y-4"
         style={{

@@ -67,6 +67,23 @@ describe("ResearchView", () => {
     expect(screen.getByText("Bangla LLM")).toBeInTheDocument();
   });
 
+  it("shows only an author's papers when their name is tapped and undoes it", async () => {
+    render(<ResearchView publications={pubs} />);
+    await userEvent.click(screen.getByRole("button", { name: "Sadat" }));
+    expect(screen.queryByText("Offline IoT Health Monitor")).not.toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: "Search papers" })).toHaveValue("Sadat");
+    await userEvent.click(screen.getByRole("button", { name: "Sadat" }));
+    expect(screen.getByText("Offline IoT Health Monitor")).toBeInTheDocument();
+  });
+
+  it("clears the search from the field", async () => {
+    render(<ResearchView publications={pubs} />);
+    expect(screen.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search papers" }), "bangla");
+    await userEvent.click(screen.getByRole("button", { name: "Clear search" }));
+    expect(screen.getByText("Offline IoT Health Monitor")).toBeInTheDocument();
+  });
+
   it("copies a citation", async () => {
     render(<ResearchView publications={pubs} />);
     await userEvent.click(screen.getAllByRole("button", { name: "Copy citation" })[0]);
