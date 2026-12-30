@@ -1,10 +1,12 @@
+import {Suspense} from "react";
 import HeroSection from "@/components/landing/HeroSection";
 import HeroBackground from "@/components/landing/HeroBackground";
 import SponsorMarquee from "@/components/landing/SponsorMarquee";
 import MissionSection from "@/components/landing/MissionSection";
 import ActivityPreviewSection from "@/components/landing/ActivityPreviewSection";
 import DomainsSection from "@/components/landing/DomainsSection";
-import ProjectsShowcase from "@/components/landing/ProjectsShowcase";
+import LatestResearchSection from "@/components/landing/LatestResearchSection";
+import LatestResearchSkeleton from "@/components/landing/LatestResearchSkeleton";
 import TeamSection from "@/components/landing/TeamSection";
 import DepartmentsSection from "@/components/landing/DepartmentsSection";
 import AdvisorSection from "@/components/landing/AdvisorSection";
@@ -21,7 +23,9 @@ export default function HomePage() {
         <ActivityPreviewSection />
         <SponsorMarquee />
         <DomainsSection />
-        <ProjectsShowcase />
+        <Suspense fallback={<LatestResearchSkeleton />}>
+          <LatestResearchSection />
+        </Suspense>
         {/* <TeamSection /> */}
         <AdvisorSection />
         <DepartmentsSection />

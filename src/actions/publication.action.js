@@ -19,6 +19,7 @@ export async function createPublication(data) {
     revalidateTag("publications");
     revalidatePath("/admin/publications");
     revalidatePath("/research");
+    revalidatePath("/");
 
     return {
       success: true,
@@ -97,6 +98,7 @@ export async function updatePublication(id, data) {
     revalidateTag("publications");
     revalidatePath("/admin/publications");
     revalidatePath("/research");
+    revalidatePath("/");
 
     return {
       success: true,
@@ -125,6 +127,7 @@ export async function deletePublication(id) {
     revalidateTag("publications");
     revalidatePath("/admin/publications");
     revalidatePath("/research");
+    revalidatePath("/");
 
     return {
       success: true,
